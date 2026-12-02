@@ -1,21 +1,17 @@
 services:
   redis:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
+    ports: ["6379:6379"]
     command: ["redis-server", "--appendonly", "yes"]
-
   postgres:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: mooncellic
       POSTGRES_PASSWORD: mooncellic_dev
       POSTGRES_DB: mooncellic
-    ports:
-      - "5432:5432"
+    ports: ["5432:5432"]
     volumes:
       - ./apps/api/src/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
-
   api:
     build: ./apps/api
     environment:
@@ -23,17 +19,11 @@ services:
       REDIS_URL: redis://redis:6379
       DATABASE_URL: postgres://mooncellic:mooncellic_dev@postgres:5432/mooncellic
       CORS_ORIGIN: http://localhost:5173,https://mooncellic.com,https://my.mooncellic.com
-    ports:
-      - "8787:8787"
-    depends_on:
-      - redis
-      - postgres
-
+    ports: ["8787:8787"]
+    depends_on: [redis, postgres]
   web:
     build: ./apps/web
     environment:
       VITE_API_BASE_URL: http://localhost:8787
-    ports:
-      - "5173:80"
-    depends_on:
-      - api
+    ports: ["5173:80"]
+    depends_on: [api]

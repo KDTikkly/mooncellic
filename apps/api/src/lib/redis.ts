@@ -3,26 +3,18 @@ import { config } from "../config.js";
 
 class MemoryFallbackStore {
   private store = new Map<string, { value: string; expiresAt: number | null }>();
-  async get(key: string): Promise<string | null> {
-    const entry = this.store.get(key);
-    if (!entry) return null;
-    if (entry.expiresAt && Date.now() > entry.expiresAt) {
-      this.store.delete(key);
-      return null;
-    }
-    return entry.value;
+  async get(key: string) {
+    const e = this.store.get(key);
+    if (!e) return null;
+    if (e.expiresAt && Date.now() > e.expiresAt) { this.store.delete(key); return null; }
+    return e.value;
   }
-  async set(key: string, value: string, mode?: string, ttlSec?: number): Promise<"OK"> {
-    const expiresAt = mode === "EX" && ttlSec ? Date.now() + ttlSec * 1000 : null;
-    this.store.set(key, { value, expiresAt });
+  async set(key: string, value: string, mode?: string, ttlSec?: number) {
+    this.store.set(key, { value, expiresAt: mode === "EX" && ttlSec ? Date.now() + ttlSec * 1000 : null });
     return "OK";
   }
-  async del(key: string): Promise<number> {
-    return this.store.delete(key) ? 1 : 0;
-  }
-  async ping(): Promise<string> {
-    return "PONG (in-memory)";
-  }
+  async del(key: string) { return this.store.delete(key) ? 1 : 0; }
+  async ping() { return "PONG (in-memory)"; }
 }
 
 export type CacheClient = {
@@ -32,13 +24,6 @@ export type CacheClient = {
   ping(): Promise<string>;
 };
 
-let client: CacheClient;
-if (config.redisUrl) {
-  const redis = new Redis(config.redisUrl, { maxRetriesPerRequest: 2, lazyConnect: true });
-  redis.on("error", err => console.warn("[redis] fallback warning:", err.message));
-  client = redis as unknown as CacheClient;
-} else {
-  client = new MemoryFallbackStore();
-}
-
-export const redisClient = client;
+export const redisClient: CacheClient = config.redisUrl
+  ? (new Redis(config.redisUrl, { maxRetriesPerRequest: 2, lazyConnect: true }) as unknown as CacheClient)
+  : new MemoryFallbackStore();
