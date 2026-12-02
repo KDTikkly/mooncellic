@@ -10,3 +10,9 @@ Full-feature 2026 decoupled monorepo ready for **Cloudflare Pages / Vercel (`moo
 
 ## Backend (`apps/api`)
 - Node.js 22 + Fastify 5 + `ioredis` + PostgreSQL 16 + Streamable HTTP `/mcp`.
+
+## Contributors & Co-Developers
+
+- **KDTikkly** — Founder, Product & Architecture
+- **Gemini (Google)** — AI Co-Developer (Design System, Full-Stack Architecture, Wallet & Investor Room)
+- **ChatGPT (OpenAI)** — AI Co-Developer (GitHub Workflow, Review & Deployment Ops)
