@@ -1,40 +1,14 @@
 @import "tailwindcss";
-
-:root {
-  --paper: #FAF9F5;
-  --paper-alt: #F4F1EA;
-  --surface: #FFFFFF;
-  --ink: #141413;
-  --muted: #6E6A63;
-  --line: #E8E5DE;
-  --clay: #CC785C;
-  --clay-dark: #B26045;
-  --clay-soft: #FDF4F0;
-}
-
-html {
-  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  scroll-behavior: smooth;
-}
-
-.font-serif-display {
-  font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.028em;
-}
-
-.font-mono {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-.highlight-mark {
-  color: var(--clay);
-  font-style: italic;
-  text-decoration: underline;
-  text-decoration-color: rgba(204, 120, 92, 0.35);
-  text-underline-offset: 8px;
-  text-decoration-thickness: 2px;
-}
+:root { --paper: #FAF9F5; --paper-alt: #F4F1EA; --surface: #FFFFFF; --ink: #141413; --muted: #6E6A63; --line: #E8E5DE; --clay: #CC785C; --clay-dark: #B26045; --clay-soft: #FDF4F0; }
+html { font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
+.font-serif-display { font-family: "Newsreader", "Noto Serif SC", Georgia, serif; font-weight: 400; letter-spacing: -0.028em; }
+.font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.hero-glow { background: radial-gradient(ellipse 68% 50% at 50% -8%, rgba(204,120,92,0.10) 0%, rgba(250,249,245,0) 76%); }
+.highlight-mark { color: var(--clay); font-style: italic; text-decoration: underline; text-decoration-color: rgba(204,120,92,0.34); text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.wallet-card-surface { background: linear-gradient(135deg, #FBF6F2 0%, #F1E3DA 52%, #E6CFC2 100%); color: #141413; }
+.emv-chip { width: 42px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #E8D5B0 0%, #C6A979 52%, #A68859 100%); border: 1px solid rgba(255,255,255,0.45); }
+.passport-spread { background: linear-gradient(90deg, #FDFBF7 0%, #FDFBF7 48.5%, #E7E1D3 50%, #FBF9F4 51.5%, #FDFBF7 100%); box-shadow: 0 16px 36px -16px rgba(20,20,19,0.14), inset 0 0 0 1px rgba(180,168,148,0.4); }
+@keyframes dotFloat { 0%,100%{ transform: translateY(0px); } 50%{ transform: translateY(-5px); } }
+@keyframes dotJump { 0%,100%{ transform: translateY(0px); } 45%{ transform: translateY(-14px); } }
+.dot-anim-idle { animation: dotFloat 2.8s ease-in-out infinite; }
+.dot-anim-jump { animation: dotJump 0.65s ease-in-out infinite; }

@@ -4,32 +4,19 @@ import { redisClient } from "../lib/redis.js";
 export async function registerMcpRoutes(app: FastifyInstance) {
   app.post("/mcp", async req => {
     const body = (req.body || {}) as { method?: string; id?: string | number };
-    const id = body.id ?? 1;
-
     if (body.method === "tools/list") {
       return {
-        jsonrpc: "2.0",
-        id,
+        jsonrpc: "2.0", id: body.id ?? 1,
         result: {
           tools: [
-            { name: "search_flights", description: "Search real-time airline schedules and all-in fares" },
-            { name: "search_hotels_points", description: "Compare cash rates vs. Hyatt/Marriott points value" },
-            { name: "sync_itinerary", description: "Write or update live Mooncellic trip timelines synced via Redis" },
-            { name: "split_wallet", description: "Calculate group splits and request single-share confirmation" }
+            { name: "search_flights", description: "Search real-time airline schedules and fares" },
+            { name: "search_hotels_points", description: "Compare cash vs Hyatt/Marriott points" },
+            { name: "sync_itinerary", description: "Sync trip timelines across Web & Mini Program via Redis" },
+            { name: "split_wallet", description: "Group expense split with single-share authorization" }
           ]
         }
       };
     }
-
-    const ping = await redisClient.ping();
-    return {
-      jsonrpc: "2.0",
-      id,
-      result: {
-        server: "mooncellic-mcp",
-        version: "2.2.0",
-        cacheStatus: ping
-      }
-    };
+    return { jsonrpc: "2.0", id: body.id ?? 1, result: { server: "mooncellic-mcp", version: "2.3.0", cache: await redisClient.ping() } };
   });
 }
