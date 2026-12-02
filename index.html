@@ -1,0 +1,2641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mooncellic · 月格旅行 — AI 时代的旅行工作台与使用指南</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --paper: #FAF9F5;
+      --paper-alt: #F3F0E8;
+      --ink: #181715;
+      --muted: #66635C;
+      --line: #E2DDD2;
+      --clay: #D67554;
+      --clay-dark: #A94F32;
+      --emerald: #10B981;
+      --highlight: #FEF08A;
+    }
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    body {
+      background: var(--paper);
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .font-serif-display {
+      font-family: "Georgia", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+    }
+    .highlight-mark {
+      background: linear-gradient(180deg, transparent 52%, rgba(254, 240, 138, 0.92) 52%, rgba(254, 240, 138, 0.92) 92%, transparent 92%);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+    .wavy-underline {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: #D67554;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+    .phone-tilt {
+      transform: perspective(1100px) rotateY(-10deg) rotateX(4deg) rotateZ(2deg);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phone-tilt:hover {
+      transform: perspective(1100px) rotateY(-2deg) rotateX(1deg) rotateZ(0deg);
+    }
+    .passport-spread {
+      background: linear-gradient(90deg, #FDFBF7 0%, #FDFBF7 48.5%, #E7E1D3 50%, #FBF9F4 51.5%, #FDFBF7 100%);
+      box-shadow: 0 18px 40px -15px rgba(24, 23, 21, 0.18), inset 0 0 0 1px rgba(180, 168, 148, 0.45);
+    }
+    .passport-cover-cn {
+      background: linear-gradient(145deg, #7A1E24 0%, #581218 100%);
+    }
+    .passport-cover-us {
+      background: linear-gradient(145deg, #1B3054 0%, #101E38 100%);
+    }
+    .passport-cover-jp {
+      background: linear-gradient(145deg, #9C1B28 0%, #72111B 100%);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D6D1C7; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A8A295; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FEF08A] selection:text-[#181715]">
+
+  <!-- ================= FLOATING PILL NAVBAR (Home & Guide) ================= -->
+  <header id="marketing-nav" class="fixed top-4 left-0 right-0 z-40 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-5xl mx-auto pointer-events-auto bg-[#FAF9F5]/90 backdrop-blur-md border border-[#E2DDD2] rounded-full shadow-[0_8px_30px_rgba(24,23,21,0.06)] px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button type="button" id="nav-brand-btn" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:bg-stone-100 transition shrink-0" aria-label="Mooncellic 首页">
+        <svg class="w-7 h-7 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="126.56 115.58 1000 1000" role="img">
+          <path fill="#282520" fill-rule="evenodd" d="M400.5 373.4C367.21 376.14 334.78 386.08 305.5 401.77C287.71 410.86 270.72 421.89 255.5 434.97C239.09 449.01 224.68 465.47 212.87 483.5C204.59 495.83 197.49 508.9 191.66 522.5C144.44 626.18 185.97 759.17 282.5 819.18C301.6 831.84 322.56 841.71 344.5 848.22C371.75 857.12 400.89 859.44 429.5 857.82C499.8 851.76 567.95 815.87 609.99 758.5L609.5 757.19L547.5 687.94L546.5 687.67C532.64 711.02 512.95 730.92 489.5 744.68C453.01 766.79 407.1 771.39 366.5 758.76C351.51 753.77 337.19 746.63 324.5 737.17C261.12 693.61 243.57 598.92 286.79 535.5C292.83 525.76 300.28 516.9 308.5 508.9C318.02 499.51 328.79 491.29 340.5 484.85C352.12 478.29 364.54 473.08 377.5 469.89C396.26 464.7 416.17 463.39 435.5 465.85C459.18 468.24 481.85 477.36 501.5 490.62C521.41 503.86 538.14 521.82 550.1 542.5L551.5 543.68L613.87 472.5C566.28 405.33 482.08 368.18 400.5 373.4ZM819.5 373.46C724.79 379.65 634.11 444.05 602.59 534.5C596.36 550.55 592.1 567.42 589.89 584.5C620.09 585.42 651.08 584.92 681.5 584.76C689.22 547.03 711.89 512.36 743.5 490.05C770.72 470.75 804.05 460.13 837.5 460.88C857.46 461.18 877.45 465.41 895.5 473.87C910.16 480.08 923.47 489.23 935.5 499.65C945.84 508.58 954.75 519.07 962.18 530.5C968.76 540.13 974.21 550.53 978.11 561.5C982.08 571.42 984.63 581.92 986.11 592.5C1000.86 675.62 933.82 760.28 850.5 768.1C828.73 770.76 806.37 768.76 785.5 762.09C760.86 754.26 738.24 739.97 720.5 721.1C700.5 700.29 686.77 673.68 681.15 645.5C650.7 645.06 619.62 644.99 589.16 645.5C590.17 664.27 595.44 682.85 601.72 700.5C606.42 714.08 612.41 727.14 619.7 739.5C664.44 819.75 758.93 865.06 849.5 857.82C881.2 854.96 912.74 847.7 941.5 834.13C962.37 824.65 982.04 812.16 999.5 797.12C1013.3 785.49 1025.68 772.08 1036.29 757.5C1075.27 704.91 1089.04 635.67 1076.72 571.5C1063.08 503.65 1020.33 441.02 959.5 406.73C941.95 396.4 923.12 388.27 903.5 382.75C876.41 374.74 847.76 371.53 819.5 373.46Z"/>
+          <path fill="#D67554" fill-rule="evenodd" d="M833.5 520.01C823.76 566.39 784.98 604.85 738.5 614.1C737.56 614.14 736.7 614.67 736.26 615.5C784.05 623.12 823.25 662.86 833.5 709.68C844.57 663.09 882.97 623.45 930.9 615.5C930.68 614.93 930.47 613.94 929.5 614.21C883.78 605.08 845.21 567.99 834.73 522.5L833.5 520.01Z"/>
+        </svg>
+        <span class="font-semibold tracking-tight text-[15px] text-[#181715]">Mooncellic</span>
+        <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-600">月格</span>
+      </button>
+
+      <!-- Center Anchors -->
+      <nav class="hidden md:flex items-center gap-1 text-[13.5px] font-medium text-stone-600">
+        <button type="button" data-nav-view="home" class="nav-pill px-3 py-1.5 rounded-full hover:text-[#181715] hover:bg-stone-100 transition">品牌首页</button>
+        <button type="button" data-guide-anchor="features" class="nav-pill px-3 py-1.5 rounded-full hover:text-[#181715] hover:bg-stone-100 transition">能做什么</button>
+        <button type="button" data-guide-anchor="ai" class="nav-pill px-3 py-1.5 rounded-full hover:text-[#181715] hover:bg-stone-100 transition">支持的 AI</button>
+        <button type="button" data-guide-anchor="start" class="nav-pill px-3 py-1.5 rounded-full hover:text-[#181715] hover:bg-stone-100 transition">如何开始</button>
+        <button type="button" data-guide-anchor="apps" class="nav-pill px-3 py-1.5 rounded-full hover:text-[#181715] hover:bg-stone-100 transition">App 与小程序</button>
+        <button type="button" data-guide-anchor="faq" class="nav-pill px-3 py-1.5 rounded-full hover:text-[#181715] hover:bg-stone-100 transition">常见问题</button>
+      </nav>
+
+      <!-- Right CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="mobile-menu-toggle" class="md:hidden p-2 rounded-full hover:bg-stone-100 text-stone-700" aria-label="打开菜单">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="nav-wizard-btn" class="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13px] font-medium text-stone-600 hover:text-[#181715] hover:bg-stone-100 transition">
+          <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+          接入向导
+        </button>
+        <button type="button" id="nav-open-app-btn" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#181715] text-[#FAF9F5] text-[13.5px] font-medium hover:bg-[#332E28] transition shadow-sm">
+          <span>网页版</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden max-w-5xl mx-auto mt-2 pointer-events-auto bg-[#FAF9F5] border border-[#E2DDD2] rounded-2xl shadow-lg p-3 grid grid-cols-2 gap-1.5 text-sm">
+      <button type="button" data-nav-view="home" class="text-left px-3 py-2 rounded-xl hover:bg-stone-100">品牌首页</button>
+      <button type="button" data-guide-anchor="features" class="text-left px-3 py-2 rounded-xl hover:bg-stone-100">能做什么</button>
+      <button type="button" data-guide-anchor="ai" class="text-left px-3 py-2 rounded-xl hover:bg-stone-100">支持的 AI</button>
+      <button type="button" data-guide-anchor="start" class="text-left px-3 py-2 rounded-xl hover:bg-stone-100">如何开始</button>
+      <button type="button" data-guide-anchor="apps" class="text-left px-3 py-2 rounded-xl hover:bg-stone-100">App 与小程序</button>
+      <button type="button" data-guide-anchor="faq" class="text-left px-3 py-2 rounded-xl hover:bg-stone-100">常见问题</button>
+      <button type="button" data-nav-view="wizard" class="col-span-2 text-left px-3 py-2 rounded-xl bg-stone-900 text-white font-medium">五步 MCP 接入向导 →</button>
+    </div>
+  </header>
+
+  <!-- ================= VIEW 1: 官网品牌叙事首页 (#home) ================= -->
+  <section id="view-home" class="hidden pt-28 pb-32 px-4 sm:px-6 fade-in">
+    <div class="max-w-5xl mx-auto">
+      <!-- Hero Intro -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2DDD2] text-xs font-medium text-stone-600 mb-6 shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Mooncellic · Archive the World · CAI6001 AI-Native Travel OS
+        </div>
+        <h1 class="font-serif-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#181715] leading-[1.15]">
+          把旅行琐事交给 <span class="highlight-mark">AI + Mooncellic</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-stone-600 leading-relaxed">
+          查真实机票酒店、同步跨端行程、搞定护照签证与搭子分账。不用再在 18 个网页和聊天记录里反复折腾。
+        </p>
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" data-action="open-app" class="px-6 py-3 rounded-full bg-[#181715] text-white text-sm font-medium hover:bg-stone-800 transition inline-flex items-center gap-2 shadow-sm">
+            <span>打开网页版工作台</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </button>
+          <button type="button" data-guide-anchor="apps" class="px-6 py-3 rounded-full bg-white border border-[#D6D1C7] text-[#181715] text-sm font-medium hover:bg-stone-100 transition inline-flex items-center gap-2">
+            <span>查看完整使用指南 & App</span>
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Screen Pain-Point Scrollytelling Interactive Stage -->
+      <div class="bg-white border border-[#E2DDD2] rounded-3xl shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left 6-Step Progress Rail -->
+          <div class="lg:col-span-4 bg-[#F5F2EB] p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#E2DDD2]">
+            <div class="text-xs font-mono uppercase tracking-widest text-stone-500 mb-4">为什么需要 Mooncellic · 6 大出行痛点</div>
+            <div id="story-steps-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+            <div class="mt-6 pt-5 border-t border-[#E2DDD2] flex items-center justify-between">
+              <button type="button" id="story-prev-btn" class="px-3 py-1.5 rounded-full border border-stone-300 bg-white text-xs font-medium hover:bg-stone-100 transition">← 上一幕</button>
+              <span id="story-counter" class="text-xs font-mono text-stone-500">1 / 6</span>
+              <button type="button" id="story-next-btn" class="px-3 py-1.5 rounded-full bg-[#181715] text-white text-xs font-medium hover:bg-stone-800 transition">下一幕 →</button>
+            </div>
+          </div>
+
+          <!-- Right Dynamic Pain-Point Visual Stage -->
+          <div class="lg:col-span-8 p-6 sm:p-10 flex flex-col justify-between min-h-[380px] bg-gradient-to-br from-white to-[#FAF9F5]">
+            <div id="story-stage-content" class="fade-in">
+              <!-- Populated by JS -->
+            </div>
+            <div class="mt-8 pt-5 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs text-stone-500 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#D67554]"></i>
+                <span>在 Mooncellic 中，这 6 个痛点由同一套 AI MCP + 协作行程底座一次解决</span>
+              </div>
+              <button type="button" data-nav-view="wizard" class="text-xs font-semibold text-[#A94F32] hover:underline inline-flex items-center gap-1">
+                5 步把 Mooncellic 接进你的 AI →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 2: 使用指南页 (#guide — Default Active View) ================= -->
+  <main id="view-guide" class="pt-28 pb-36 px-4 sm:px-6 fade-in">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Guide Header & Quick-Jump Pills -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E2DDD2] text-xs font-medium text-stone-600 mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#D67554]"></span>
+          Mooncellic 产品使用指南 · 网页端 / 小程序 / MCP 全生态
+        </div>
+        <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold tracking-tight text-[#181715]">使用指南</h1>
+        <p class="mt-4 text-base sm:text-lg text-stone-600">
+          Mooncellic 能帮你做什么、支持哪些 AI、第一次怎么开始、跨端 App 与小程序，以及常见问题，都在这一页。
+        </p>
+
+        <!-- 5 Quick-Locate Pill Buttons -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" data-guide-anchor="features" class="px-4 py-2 rounded-full bg-white border border-[#D6D1C7] text-sm font-medium text-stone-700 hover:border-[#181715] hover:text-[#181715] transition shadow-xs">能做什么</button>
+          <button type="button" data-guide-anchor="ai" class="px-4 py-2 rounded-full bg-white border border-[#D6D1C7] text-sm font-medium text-stone-700 hover:border-[#181715] hover:text-[#181715] transition shadow-xs">支持的 AI</button>
+          <button type="button" data-guide-anchor="start" class="px-4 py-2 rounded-full bg-white border border-[#D6D1C7] text-sm font-medium text-stone-700 hover:border-[#181715] hover:text-[#181715] transition shadow-xs">如何开始</button>
+          <button type="button" data-guide-anchor="apps" class="px-4 py-2 rounded-full bg-[#181715] text-white text-sm font-medium hover:bg-stone-800 transition shadow-xs">App 与小程序</button>
+          <button type="button" data-guide-anchor="faq" class="px-4 py-2 rounded-full bg-white border border-[#D6D1C7] text-sm font-medium text-stone-700 hover:border-[#181715] hover:text-[#181715] transition shadow-xs">常见问题</button>
+        </div>
+      </div>
+
+      <!-- ===== SECTION 1: #features 能做什么 ===== -->
+      <section id="features" class="scroll-mt-24 mb-24">
+        <div class="mb-8">
+          <span class="text-xs font-mono uppercase tracking-widest text-[#A94F32]">01 · 能做什么</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold mt-2 text-[#181715]">
+            从价格到行程，再到同行分账，<span class="highlight-mark">一趟旅行都照顾到。</span>
+          </h2>
+          <p class="mt-2 text-stone-600">左边是你对 AI 说的话，右边是 Mooncellic 通过 MCP 返回的真实结构化卡片。</p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Feature Card 1: Real Flight Prices -->
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 sm:p-8 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+                <i data-lucide="plane" class="w-3.5 h-3.5"></i> 真实机票价格
+              </div>
+              <h3 class="text-xl font-semibold text-[#181715]">直连实时航班与价格，告别 AI 瞎编</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">比较航班号、起降时间与含税总价，直接挑出最划算和时间最舒服的班次。</p>
+              <div class="bg-[#F5F2EB] rounded-2xl rounded-tl-sm p-4 border border-[#E2DDD2]">
+                <div class="text-[11px] font-mono text-stone-500 mb-1">你对 AI 说</div>
+                <div class="text-sm font-medium text-[#181715]">“12 月 5 号上海去大阪，最便宜的是哪班？”</div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 space-y-3">
+              <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-[#181715]">春秋航空 9C6565</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-600 text-white font-medium">最划算</span>
+                  </div>
+                  <div class="text-xs text-stone-600 mt-1 font-mono">08:10 上海浦东 PVG T2 → 11:35 大阪关西 KIX T1 · 直飞 2h25m</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl font-bold font-mono text-[#181715]">约 ¥1,002</div>
+                  <div class="text-[11px] text-stone-500">含税参考价</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl border border-[#E2DDD2] bg-[#FAF9F5] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-[#181715]">乐桃航空 MM80</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-200 text-stone-700 font-medium">时间佳</span>
+                  </div>
+                  <div class="text-xs text-stone-600 mt-1 font-mono">13:20 上海浦东 PVG T2 → 16:45 大阪关西 KIX T2 · 直飞 2h25m</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl font-bold font-mono text-[#181715]">约 ¥1,454</div>
+                  <div class="text-[11px] text-stone-500">含税参考价</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Card 2: Hotel Cash & Points -->
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 sm:p-8 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-amber-800 bg-amber-50 px-3 py-1 rounded-full">
+                <i data-lucide="building-2" class="w-3.5 h-3.5"></i> 酒店现金价和积分价
+              </div>
+              <h3 class="text-xl font-semibold text-[#181715]">现金价、五大集团积分价与高奢协议价同屏比</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">结合你在「AI 卡包」里保存的会籍与信用卡积分，自动算清用现金还是积分更值。</p>
+              <div class="bg-[#F5F2EB] rounded-2xl rounded-tl-sm p-4 border border-[#E2DDD2]">
+                <div class="text-[11px] font-mono text-stone-500 mb-1">你对 AI 说</div>
+                <div class="text-sm font-medium text-[#181715]">“新宿附近的凯悦，住 3 晚多少钱？要多少积分？”</div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 space-y-3">
+              <div class="p-4 rounded-2xl border border-[#E2DDD2] bg-[#FAF9F5] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="font-semibold text-[#181715]">东京凯悦酒店 · Hyatt Regency Tokyo</div>
+                  <div class="text-xs text-stone-500 mt-1">新宿西口 · 凯悦天地 Cat 5 · 支持 Chase UR 1:1 转分</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-bold font-mono text-[#181715]">¥2,860 / 晚</div>
+                  <div class="text-xs font-semibold text-[#A94F32]">或 30,000 分 / 晚</div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/40 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-[#181715]">新宿凯悦嘉轩 · Hyatt Place Shinjuku</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-600 text-white font-medium">积分高性价比</span>
+                  </div>
+                  <div class="text-xs text-stone-500 mt-1">含双早 · 每万分用出 ¥1,093 价值</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-base font-bold font-mono text-[#181715]">¥1,640 / 晚</div>
+                  <div class="text-xs font-semibold text-amber-800">或 15,000 分 / 晚</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Card 3: Real-time Itinerary Sync -->
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 sm:p-8 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-sky-800 bg-sky-50 px-3 py-1 rounded-full">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> 行程页，实时同步
+              </div>
+              <h3 class="text-xl font-semibold text-[#181715]">一句话改行程，网页与手机端瞬间同步</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">AI 把口头想法整理成结构化时间线，随时口头修改，自动同步到网页、App 与小程序。</p>
+              <div class="bg-[#F5F2EB] rounded-2xl rounded-tl-sm p-4 border border-[#E2DDD2]">
+                <div class="text-[11px] font-mono text-stone-500 mb-1">你对 AI 说</div>
+                <div class="text-sm font-medium text-[#181715]">“第二天下午改去环球影城，晚上吃道顿堀。”</div>
+              </div>
+              <button type="button" id="demo-sync-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#181715] text-white text-xs font-medium hover:bg-stone-800 transition">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span id="demo-sync-btn-label">点击演示 AI 实时同步</span>
+              </button>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="p-5 rounded-2xl border border-[#E2DDD2] bg-[#FAF9F5] space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-mono font-semibold text-stone-500">DAY 2 · 12 月 6 日 周日 · 大阪</span>
+                  <span id="demo-sync-badge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ 已实时同步</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-white border border-stone-200 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-mono text-stone-500">09:30</div>
+                    <div class="font-medium text-sm text-[#181715]">大阪城公园 & 天守阁</div>
+                  </div>
+                  <span class="text-xs text-stone-400">保持不变</span>
+                </div>
+                <div id="demo-sync-slot1" class="p-3.5 rounded-xl bg-white border border-stone-200 flex items-center justify-between transition-all">
+                  <div>
+                    <div class="text-xs font-mono text-stone-500">13:30</div>
+                    <div id="demo-sync-title1" class="font-medium text-sm text-[#181715]">梅田蓝天大厦 & 逛街</div>
+                  </div>
+                  <span id="demo-sync-tag1" class="text-xs text-stone-400">原计划</span>
+                </div>
+                <div id="demo-sync-slot2" class="p-3.5 rounded-xl bg-white border border-stone-200 flex items-center justify-between transition-all">
+                  <div>
+                    <div class="text-xs font-mono text-stone-500">19:00</div>
+                    <div id="demo-sync-title2" class="font-medium text-sm text-[#181715]">心斋桥拉面</div>
+                  </div>
+                  <span id="demo-sync-tag2" class="text-xs text-stone-400">原计划</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Card 4: Mooncellic Exclusive Group Split & Authorization -->
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 sm:p-8 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold text-[#A94F32] bg-[#D67554]/15 px-3 py-1 rounded-full">
+                <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Mooncellic 同行协商与分账
+              </div>
+              <h3 class="text-xl font-semibold text-[#181715]">多人 AA 与不均等房费，逐人确认只授权本人份额</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">专为朋友/同学结伴出行打造：支持不均等房费补贴、微信/支付宝/云闪付单人份额授权与原路退款凭证。</p>
+              <div class="bg-[#F5F2EB] rounded-2xl rounded-tl-sm p-4 border border-[#E2DDD2]">
+                <div class="text-[11px] font-mono text-stone-500 mb-1">你对 AI 说</div>
+                <div class="text-sm font-medium text-[#181715]">“杭州周末 4 人同行，住宿 720 元我多承担 30 元，怎么分？”</div>
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="p-5 rounded-2xl border border-[#E2DDD2] bg-[#FAF9F5]">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-mono font-semibold text-stone-500">杭州周末两日游 · 住宿分摊 ¥720</span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#D67554]/15 text-[#A94F32] font-medium">定制方案 · 不均等分摊</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="p-3 rounded-xl bg-white border border-[#D67554] text-center">
+                    <div class="text-xs text-stone-500">我 (组织者)</div>
+                    <div class="text-lg font-bold font-mono text-[#A94F32] mt-0.5">¥210</div>
+                    <div class="text-[11px] text-emerald-700 mt-1">已确认 · 含+¥30</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-stone-200 text-center">
+                    <div class="text-xs text-stone-500">小周</div>
+                    <div class="text-lg font-bold font-mono text-[#181715] mt-0.5">¥170</div>
+                    <div class="text-[11px] text-emerald-700 mt-1">已确认</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-stone-200 text-center">
+                    <div class="text-xs text-stone-500">小陈</div>
+                    <div class="text-lg font-bold font-mono text-[#181715] mt-0.5">¥170</div>
+                    <div class="text-[11px] text-emerald-700 mt-1">已确认</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-stone-200 text-center">
+                    <div class="text-xs text-stone-500">小唐</div>
+                    <div class="text-lg font-bold font-mono text-[#181715] mt-0.5">¥170</div>
+                    <div class="text-[11px] text-stone-400 mt-1">待确认</div>
+                  </div>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs text-stone-500">
+                  <span>结账仅授权本人份额，杜绝一人垫付全款</span>
+                  <button type="button" data-open-trip="hangzhou" class="font-semibold text-[#181715] hover:text-[#A94F32] underline">在工作台试用 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 2: #ai 支持的 AI ===== -->
+      <section id="ai" class="scroll-mt-24 mb-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-[#A94F32]">02 · 支持的 AI</span>
+            <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold mt-2 text-[#181715]">
+              你常用的 AI，<span class="wavy-underline">都可以连接 Mooncellic。</span>
+            </h2>
+            <p class="mt-2 text-stone-600">凡是支持连接器或 MCP 协议的 AI，一次配置即可直接查价、建行程、管分账。</p>
+          </div>
+          <button type="button" data-nav-view="wizard" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#D6D1C7] text-sm font-medium text-[#181715] hover:bg-stone-100 transition">
+            <span>查看各家的连接教程</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Consumer AI Assistants -->
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold text-base text-[#181715]">消费级 AI 助手</h3>
+              <span class="text-xs font-mono text-stone-400">8 款已适配</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-ai-client="豆包" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-500"></span>豆包</button>
+              <button type="button" data-ai-client="千问" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>千问</button>
+              <button type="button" data-ai-client="灵光" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span>灵光</button>
+              <button type="button" data-ai-client="Claude" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#D67554]"></span>Claude</button>
+              <button type="button" data-ai-client="ChatGPT" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>ChatGPT</button>
+              <button type="button" data-ai-client="Grok" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-stone-800"></span>Grok</button>
+              <button type="button" data-ai-client="Muse" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-500"></span>Muse</button>
+              <button type="button" data-ai-client="WorkBuddy" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-teal-500"></span>WorkBuddy</button>
+            </div>
+          </div>
+
+          <!-- Dev Tools & MCP Clients -->
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold text-base text-[#181715]">开发工具与 MCP 客户端</h3>
+              <span class="text-xs font-mono text-stone-400">6+ 款原生 MCP</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-ai-client="Cursor" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-stone-900"></span>Cursor</button>
+              <button type="button" data-ai-client="Claude Code" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#D67554]"></span>Claude Code</button>
+              <button type="button" data-ai-client="Codex" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Codex</button>
+              <button type="button" data-ai-client="Trae" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Trae</button>
+              <button type="button" data-ai-client="VS Code" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span>VS Code</button>
+              <button type="button" data-ai-client="Cherry Studio" class="ai-badge px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] text-sm font-medium hover:border-[#181715] transition flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-pink-500"></span>Cherry Studio</button>
+            </div>
+            <p class="mt-4 text-xs text-stone-500">点击任意 AI 徽章，直接跳转至对应的五步配置向导。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 3: #start 如何开始 ===== -->
+      <section id="start" class="scroll-mt-24 mb-24">
+        <div class="mb-8">
+          <span class="text-xs font-mono uppercase tracking-widest text-[#A94F32]">03 · 如何开始</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold mt-2 text-[#181715]">
+            第一次用，照着做三步。
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-full bg-[#181715] text-white font-mono text-sm font-bold flex items-center justify-center mb-4">1</div>
+              <h3 class="font-semibold text-lg text-[#181715]">打开网页版</h3>
+              <p class="mt-2 text-sm text-stone-600 leading-relaxed">打开 <span class="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">my.mooncellic.com</span>，无需注册即可直接体验示例行程；需要跨设备同步时，微信扫码一键登录。</p>
+            </div>
+            <button type="button" data-action="open-app" class="mt-5 text-sm font-medium text-[#A94F32] hover:underline text-left">立即进入网页版 →</button>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-full bg-[#181715] text-white font-mono text-sm font-bold flex items-center justify-center mb-4">2</div>
+              <h3 class="font-semibold text-lg text-[#181715]">连接你的 AI</h3>
+              <p class="mt-2 text-sm text-stone-600 leading-relaxed">在网页版左侧「AI 连接」里复制你的专属 MCP 地址，粘贴到常用 AI 的连接器设置中。</p>
+            </div>
+            <button type="button" data-nav-view="wizard" class="mt-5 text-sm font-medium text-[#A94F32] hover:underline text-left">打开五步配置向导 →</button>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-full bg-[#181715] text-white font-mono text-sm font-bold flex items-center justify-center mb-4">3</div>
+              <h3 class="font-semibold text-lg text-[#181715]">说你想去哪</h3>
+              <p class="mt-2 text-sm text-stone-600 leading-relaxed">比如直接说“下个月想带爸妈去日本玩一周”或“周末四个人去杭州”，AI 会主动分步追问偏好并生成行程。</p>
+            </div>
+            <button type="button" data-open-trip="tokyo" class="mt-5 text-sm font-medium text-[#A94F32] hover:underline text-left">看看东京 4 日示例 →</button>
+          </div>
+        </div>
+
+        <!-- Fastest Way Prompt Card -->
+        <div class="bg-[#181715] text-[#FAF9F5] rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-md">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 text-xs font-mono text-[#FEF08A]">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i> 最快的方式 · 把这句话直接发给你的 AI
+            </div>
+            <div id="install-prompt-text" class="font-mono text-sm sm:text-[15px] text-stone-100 leading-relaxed">
+              请阅读 https://www.mooncellic.com/agent/install.md ，帮我把 Mooncellic 连接到你这里。
+            </div>
+          </div>
+          <button type="button" id="copy-install-prompt-btn" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#FAF9F5] text-[#181715] text-sm font-semibold hover:bg-[#FEF08A] transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>复制指令</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 4: #apps App 与小程序 (Hero Focus Section) ===== -->
+      <section id="apps" class="scroll-mt-24 mb-24">
+        <div class="bg-white border border-[#E2DDD2] rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-sm overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Platform Matrix -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-[#A94F32]">04 · App 与小程序</span>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold mt-2 text-[#181715]">
+                  网页上安排，<span class="highlight-mark">手机上随身看。</span>
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+                  一个账号，同一份行程。在电脑上和 AI 排好机票、酒店与分摊预算，出门用手机随时查看，出发前自动提供航班与集合提醒。
+                </p>
+              </div>
+
+              <!-- 4 Platform Rows -->
+              <div class="divide-y divide-[#E8E3D9] border-t border-b border-[#E8E3D9]">
+                <!-- 1. Web -->
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-[#181715] text-white flex items-center justify-center shrink-0">
+                      <i data-lucide="globe" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-[#181715]">网页版</div>
+                      <div class="text-xs text-stone-500 mt-0.5">连接 AI、查看和修改行程、同行钱包分账</div>
+                    </div>
+                  </div>
+                  <button type="button" data-action="open-app" class="shrink-0 px-5 py-2 rounded-full bg-[#181715] text-white text-sm font-medium hover:bg-stone-800 transition">
+                    打开
+                  </button>
+                </div>
+
+                <!-- 2. WeChat Mini Program -->
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center shrink-0">
+                      <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-[#181715]">微信小程序</div>
+                      <div class="text-xs text-stone-500 mt-0.5">登录网页版后，在「我的」点「在手机上查看」扫码打开</div>
+                    </div>
+                  </div>
+                  <button type="button" id="open-wechat-qr-btn" class="shrink-0 px-5 py-2 rounded-full bg-white border border-[#D6D1C7] text-[#181715] text-sm font-medium hover:bg-stone-100 transition">
+                    去扫码
+                  </button>
+                </div>
+
+                <!-- 3. iOS App -->
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-stone-100 text-stone-700 flex items-center justify-center shrink-0">
+                      <i data-lucide="smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-[#181715]">iOS App</div>
+                      <div class="text-xs text-stone-500 mt-0.5">支持灵动岛实时登机口与离线行程</div>
+                    </div>
+                  </div>
+                  <span class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 text-stone-500">开发中，敬请期待</span>
+                </div>
+
+                <!-- 4. Android App -->
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-stone-100 text-stone-700 flex items-center justify-center shrink-0">
+                      <i data-lucide="tablet-smartphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-[#181715]">安卓 App</div>
+                      <div class="text-xs text-stone-500 mt-0.5">支持桌面倒计时小组件与 Bark 同步推送</div>
+                    </div>
+                  </div>
+                  <span class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-stone-100 text-stone-500">即将推出</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Tilted Interactive iPhone Preview -->
+            <div class="lg:col-span-6 flex flex-col items-center">
+              <!-- Switcher above phone -->
+              <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#F3F0E8] border border-[#E2DDD2] mb-5 text-xs">
+                <button type="button" data-phone-trip="osaka" class="phone-tab px-3.5 py-1.5 rounded-full bg-[#181715] text-white font-medium transition">大阪 4 天</button>
+                <button type="button" data-phone-trip="hangzhou" class="phone-tab px-3.5 py-1.5 rounded-full text-stone-600 hover:text-[#181715] font-medium transition">杭州周末 2 天</button>
+              </div>
+
+              <!-- iPhone Bezel -->
+              <div class="phone-tilt w-[290px] sm:w-[310px] rounded-[2.6rem] bg-[#181715] p-3 shadow-[0_28px_60px_-15px_rgba(24,23,21,0.35)] border-[3px] border-stone-700">
+                <!-- Dynamic Island -->
+                <div class="w-24 h-5 bg-black rounded-full mx-auto mb-2 flex items-center justify-end pr-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <!-- Screen -->
+                <div id="phone-preview-screen" class="bg-[#FAF9F5] rounded-[2rem] p-4 min-h-[430px] flex flex-col justify-between text-left">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECTION 5: #faq 常见问题 ===== -->
+      <section id="faq" class="scroll-mt-24 mb-20">
+        <div class="mb-8">
+          <span class="text-xs font-mono uppercase tracking-widest text-[#A94F32]">05 · 常见问题</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold mt-2 text-[#181715]">常见问题</h2>
+        </div>
+
+        <div id="faq-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-8 border-t border-[#E2DDD2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+        <div>
+          © 2026 Mooncellic · CAI6001 Venture · 部分预订链接可能产生合作佣金，价格以预订平台为准
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="button" id="footer-privacy-btn" class="hover:text-[#181715] underline-offset-4 hover:underline">隐私政策</button>
+          <button type="button" id="footer-terms-btn" class="hover:text-[#181715] underline-offset-4 hover:underline">用户协议</button>
+          <button type="button" id="footer-changelog-btn" class="hover:text-[#181715] underline-offset-4 hover:underline">更新记录 (v1.33.0)</button>
+          <button type="button" id="footer-budget-btn" class="hover:text-[#A94F32] font-medium underline-offset-4 hover:underline">CAI6001 经营预算</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- ================= VIEW 3: 五步上手向导页 (#wizard — Dark Geek Style) ================= -->
+  <section id="view-wizard" class="hidden min-h-screen bg-[#0F1115] text-stone-100 pt-24 pb-24 px-4 sm:px-6 fade-in">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+        <button type="button" data-guide-anchor="ai" class="inline-flex items-center gap-2 text-xs font-mono text-stone-400 hover:text-white transition">
+          ← 返回使用指南
+        </button>
+        <div class="text-xs font-mono px-3 py-1 rounded-full bg-white/10 text-emerald-400">
+          MCP Onboarding · Step <span id="wiz-step-num">1</span> / 5
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="grid grid-cols-5 gap-2 mb-8">
+        <div class="wiz-bar h-1.5 rounded-full bg-emerald-500"></div>
+        <div class="wiz-bar h-1.5 rounded-full bg-white/15"></div>
+        <div class="wiz-bar h-1.5 rounded-full bg-white/15"></div>
+        <div class="wiz-bar h-1.5 rounded-full bg-white/15"></div>
+        <div class="wiz-bar h-1.5 rounded-full bg-white/15"></div>
+      </div>
+
+      <!-- Wizard Card -->
+      <div id="wizard-body" class="bg-[#171A21] border border-white/10 rounded-3xl p-6 sm:p-9 shadow-2xl">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="mt-6 flex items-center justify-between">
+        <button type="button" id="wiz-prev-btn" class="px-5 py-2.5 rounded-full border border-white/15 text-sm text-stone-300 hover:bg-white/10 transition">上一步</button>
+        <button type="button" id="wiz-next-btn" class="px-6 py-2.5 rounded-full bg-emerald-500 text-stone-950 font-semibold text-sm hover:bg-emerald-400 transition">下一步 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW 4: 网页版工作台 (#app — my.mooncellic.com) ================= -->
+  <section id="view-app" class="hidden min-h-screen bg-[#FAF9F5] flex flex-col lg:flex-row fade-in">
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="w-full lg:w-68 xl:w-72 bg-[#F4F1EA] border-b lg:border-b-0 lg:border-r border-[#E2DDD2] flex flex-col shrink-0 lg:min-h-screen">
+      <!-- Sidebar Header -->
+      <div class="p-4 border-b border-[#E2DDD2] flex items-center justify-between">
+        <button type="button" data-guide-anchor="apps" class="flex items-center gap-2 hover:opacity-80 transition">
+          <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="126.56 115.58 1000 1000">
+            <path fill="#282520" fill-rule="evenodd" d="M400.5 373.4C367.21 376.14 334.78 386.08 305.5 401.77C287.71 410.86 270.72 421.89 255.5 434.97C239.09 449.01 224.68 465.47 212.87 483.5C204.59 495.83 197.49 508.9 191.66 522.5C144.44 626.18 185.97 759.17 282.5 819.18C301.6 831.84 322.56 841.71 344.5 848.22C371.75 857.12 400.89 859.44 429.5 857.82C499.8 851.76 567.95 815.87 609.99 758.5L609.5 757.19L547.5 687.94L546.5 687.67C532.64 711.02 512.95 730.92 489.5 744.68C453.01 766.79 407.1 771.39 366.5 758.76C351.51 753.77 337.19 746.63 324.5 737.17C261.12 693.61 243.57 598.92 286.79 535.5C292.83 525.76 300.28 516.9 308.5 508.9C318.02 499.51 328.79 491.29 340.5 484.85C352.12 478.29 364.54 473.08 377.5 469.89C396.26 464.7 416.17 463.39 435.5 465.85C459.18 468.24 481.85 477.36 501.5 490.62C521.41 503.86 538.14 521.82 550.1 542.5L551.5 543.68L613.87 472.5C566.28 405.33 482.08 368.18 400.5 373.4ZM819.5 373.46C724.79 379.65 634.11 444.05 602.59 534.5C596.36 550.55 592.1 567.42 589.89 584.5C620.09 585.42 651.08 584.92 681.5 584.76C689.22 547.03 711.89 512.36 743.5 490.05C770.72 470.75 804.05 460.13 837.5 460.88C857.46 461.18 877.45 465.41 895.5 473.87C910.16 480.08 923.47 489.23 935.5 499.65C945.84 508.58 954.75 519.07 962.18 530.5C968.76 540.13 974.21 550.53 978.11 561.5C982.08 571.42 984.63 581.92 986.11 592.5C1000.86 675.62 933.82 760.28 850.5 768.1C828.73 770.76 806.37 768.76 785.5 762.09C760.86 754.26 738.24 739.97 720.5 721.1C700.5 700.29 686.77 673.68 681.15 645.5C650.7 645.06 619.62 644.99 589.16 645.5C590.17 664.27 595.44 682.85 601.72 700.5C606.42 714.08 612.41 727.14 619.7 739.5C664.44 819.75 758.93 865.06 849.5 857.82C881.2 854.96 912.74 847.7 941.5 834.13C962.37 824.65 982.04 812.16 999.5 797.12C1013.3 785.49 1025.68 772.08 1036.29 757.5C1075.27 704.91 1089.04 635.67 1076.72 571.5C1063.08 503.65 1020.33 441.02 959.5 406.73C941.95 396.4 923.12 388.27 903.5 382.75C876.41 374.74 847.76 371.53 819.5 373.46Z"/>
+            <path fill="#D67554" fill-rule="evenodd" d="M833.5 520.01C823.76 566.39 784.98 604.85 738.5 614.1C737.56 614.14 736.7 614.67 736.26 615.5C784.05 623.12 823.25 662.86 833.5 709.68C844.57 663.09 882.97 623.45 930.9 615.5C930.68 614.93 930.47 613.94 929.5 614.21C883.78 605.08 845.21 567.99 834.73 522.5L833.5 520.01Z"/>
+          </svg>
+          <span class="font-semibold text-sm text-[#181715]">Mooncellic</span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-stone-200 text-stone-600">Web</span>
+        </button>
+        <button type="button" data-guide-anchor="apps" class="text-xs text-stone-500 hover:text-[#181715] px-2 py-1 rounded-lg hover:bg-stone-200/70 transition">返回指南</button>
+      </div>
+
+      <!-- Practical Tools Nav -->
+      <div class="p-3 space-y-1">
+        <div class="px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-stone-400">工具与实用信息</div>
+        <button type="button" data-app-tab="ai" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition">
+          <i data-lucide="cpu" class="w-4 h-4 text-[#D67554]"></i><span>AI 连接</span>
+        </button>
+        <button type="button" data-app-tab="passport" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition">
+          <i data-lucide="book-marked" class="w-4 h-4 text-rose-700"></i><span>护照与签证</span>
+        </button>
+        <button type="button" data-app-tab="points" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition">
+          <i data-lucide="credit-card" class="w-4 h-4 text-amber-700"></i><span>积分与会员 · AI卡包</span>
+        </button>
+        <button type="button" data-app-tab="footprints" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition">
+          <i data-lucide="map-pin" class="w-4 h-4 text-emerald-700"></i><span>去过的地方</span>
+        </button>
+        <button type="button" data-app-tab="business" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-sky-700"></i><span>会员方案与经营预算</span>
+        </button>
+        <button type="button" data-app-tab="changelog" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition">
+          <i data-lucide="history" class="w-4 h-4 text-stone-500"></i><span>更新记录 v1.33.0</span>
+        </button>
+      </div>
+
+      <!-- Trips Section -->
+      <div class="p-3 border-t border-[#E2DDD2] flex-1 overflow-y-auto">
+        <div class="flex items-center justify-between px-2.5 mb-2">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-stone-400">行程</span>
+          <div class="flex items-center gap-1">
+            <button type="button" id="btn-import-trip" class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-stone-200 text-stone-600 hover:text-[#181715]">导入</button>
+            <button type="button" id="btn-new-trip" class="text-[11px] px-2 py-0.5 rounded-md bg-[#181715] text-white hover:bg-stone-800">+ 新建</button>
+          </div>
+        </div>
+        <div id="sidebar-trips-list" class="space-y-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Bottom User Profile -->
+      <div class="p-3 border-t border-[#E2DDD2]">
+        <button type="button" id="sidebar-profile-btn" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#E2DDD2] hover:border-stone-400 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#E9DDCE] text-[#181715] font-serif-display font-bold text-sm flex items-center justify-center shrink-0" id="user-avatar-letter">乌</div>
+            <div class="text-left min-w-0">
+              <div id="user-display-name" class="text-xs font-semibold text-[#181715] truncate">乌尤尼远行者</div>
+              <div id="user-sync-status" class="text-[11px] text-stone-500 truncate">访客体验 · 点击微信同步</div>
+            </div>
+          </div>
+          <i data-lucide="qr-code" class="w-4 h-4 text-stone-400 shrink-0"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main App Content Area -->
+    <main id="app-main-content" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full">
+      <!-- Populated dynamically by renderAppContent() -->
+    </main>
+  </section>
+
+  <!-- ================= BOTTOM FLOATING MCP BAR (Home & Guide Only) ================= -->
+  <div id="bottom-mcp-bar" class="fixed bottom-4 left-0 right-0 z-30 px-4 pointer-events-none">
+    <div class="max-w-md mx-auto pointer-events-auto bg-[#181715]/95 backdrop-blur-md text-[#FAF9F5] rounded-full px-4 py-2.5 shadow-xl border border-stone-700/80 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-medium pl-1">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>把 Mooncellic 接进你的 AI</span>
+      </div>
+      <button type="button" id="bottom-copy-mcp-btn" class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#FAF9F5] text-[#181715] text-xs font-semibold hover:bg-[#FEF08A] transition">
+        复制连接地址
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= GLOBAL MODAL BACKDROP ================= -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modal-card" class="bg-[#FAF9F5] border border-[#E2DDD2] rounded-3xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl fade-in">
+      <!-- Populated by openModal() -->
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast-box" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#181715] text-[#FAF9F5] text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg border border-stone-700"></div>
+
+  <script>
+    // ===================== CORE DATA & STATE =====================
+    const MCP_URL = "https://mcp.mooncellic.com/mcp";
+    const INSTALL_PROMPT = "请阅读 https://www.mooncellic.com/agent/install.md ，帮我把 Mooncellic 连接到你这里。";
+
+    const STORY_STEPS = [
+      {
+        num: "01",
+        tag: "多网页比价混乱",
+        title: "开了 18 个标签页，还是不知道哪班机票最值",
+        desc: "OTA 价格跳来跳去，红眼航班混在中转联程里，行李额、退改费还要一层层点进去算。",
+        visual: `<div class="space-y-2.5">
+          <div class="flex gap-1.5 flex-wrap text-[11px] font-mono">
+            <span class="px-2.5 py-1 rounded-t-lg bg-stone-200 text-stone-600">机票比价_1</span>
+            <span class="px-2.5 py-1 rounded-t-lg bg-stone-200 text-stone-600">航司官网_2</span>
+            <span class="px-2.5 py-1 rounded-t-lg bg-stone-200 text-stone-600">酒店积分表_3</span>
+            <span class="px-2.5 py-1 rounded-t-lg bg-rose-100 text-rose-700 font-semibold">+15 个未关闭标签</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-100 border border-stone-200 text-sm text-stone-600">
+            “到底选 ¥1,002 的早班春秋，还是多花 ¥450 选下午直飞？积分房值不值？”
+          </div>
+        </div>`
+      },
+      {
+        num: "02",
+        tag: "收藏 108 篇攻略却行程空白",
+        title: "点赞收藏从未停止，出发前夜文档依然空白",
+        desc: "小红书收藏夹塞满餐厅和打卡点，但它们在地图上隔着 15 公里，根本串不成每天能走的路线。",
+        visual: `<div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-2xl font-bold font-mono text-amber-800">108 篇</div>
+            <div class="text-xs text-amber-700 mt-1">已收藏未整理的碎片攻略</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-stone-100 border border-stone-200">
+            <div class="text-2xl font-bold font-mono text-stone-400">0 项</div>
+            <div class="text-xs text-stone-500 mt-1">真正落地的日程时间轴</div>
+          </div>
+        </div>`
+      },
+      {
+        num: "03",
+        tag: "AI 编造不存在的航班",
+        title: "直接问通用 AI，它给你编了一班根本不飞的航班",
+        desc: "没有实时数据源和 MCP 工具调用，通用大模型只能凭记忆猜航班号、瞎估酒店价格。",
+        visual: `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+          <div class="text-xs font-mono text-rose-600">⚠ 常见 AI 幻觉</div>
+          <div class="text-sm text-stone-700 line-through">“推荐乘坐 CA9999，09:00 起飞，票价约 ¥680”</div>
+          <div class="text-xs text-emerald-700 font-medium">✓ Mooncellic MCP 直连真实班次：春秋 9C6565 / 东航 MU523 实时可验</div>
+        </div>`
+      },
+      {
+        num: "04",
+        tag: "订单散落邮件、短信与截图",
+        title: "登机前翻相册找确认码，过海关翻邮件找酒店地址",
+        desc: "机票在短信、酒店在邮箱、高铁票在 App、签证在相册，需要的时候永远差那一张。",
+        visual: `<div class="flex flex-wrap gap-2">
+          <span class="px-3 py-2 rounded-xl bg-stone-100 border border-stone-200 text-xs">📧 酒店确认邮件</span>
+          <span class="px-3 py-2 rounded-xl bg-stone-100 border border-stone-200 text-xs">💬 12306 短信</span>
+          <span class="px-3 py-2 rounded-xl bg-stone-100 border border-stone-200 text-xs">🖼️ 相册里的门票截图</span>
+          <span class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">→ Mooncellic 统一归档时间线</span>
+        </div>`
+      },
+      {
+        num: "05",
+        tag: "AI 不问需求只给千篇一律清单",
+        title: "带爸妈和特种兵独行，怎么能用同一份模板？",
+        desc: "好的旅行顾问会先问同行人数、预算上限、酒店会籍和体力节奏，再量身定制。",
+        visual: `<div class="p-4 rounded-2xl bg-[#F5F2EB] border border-[#E2DDD2] space-y-2 text-sm">
+          <div class="font-medium text-[#181715]">Mooncellic AI 会先读取你的上下文：</div>
+          <div class="text-xs text-stone-600">• 护照与有效长期签证（日本 5 年签免再办）</div>
+          <div class="text-xs text-stone-600">• AI 卡包内的凯悦/万豪会籍与积分余额</div>
+          <div class="text-xs text-stone-600">• 同行人数与单人预算上限</div>
+        </div>`
+      },
+      {
+        num: "06",
+        tag: "落地才发现首晚未订房 / 搭子算账扯皮",
+        title: "出发前缺漏项没人提醒，回来算账还得 Excel 拉三天",
+        desc: "Mooncellic 不仅提供出发前倒计时与行李清单，更内置多币种搭子记账与单人份额授权钱包。",
+        visual: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-mono text-emerald-700">出发前检查</div>
+            <div class="text-sm font-semibold text-[#181715] mt-1">下一站倒计时 + 行李清单角标</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#D67554]/10 border border-[#D67554]/30">
+            <div class="text-xs font-mono text-[#A94F32]">同行透明分账</div>
+            <div class="text-sm font-semibold text-[#181715] mt-1">多币种自动结算 + 逐人确认授权</div>
+          </div>
+        </div>`
+      }
+    ];
+
+    const FAQ_ITEMS = [
+      {
+        q: "Mooncellic 要钱吗？",
+        a: "查真实机票酒店价格、AI 规划、生成与同步个人行程页均免费开放；部分预订链接为合作链接，平台可能获得佣金，你的预订价格不会因此变高。针对多人深度协作与自定义分摊，Mooncellic 提供订阅方案：轻行 ¥19/月、同行 ¥49/月（最多 6 人协商与 AA）、定制 ¥99/月（最多 12 人、不均等房费分摊及专属 Agent 配置），每组仅需组织者一人订阅。"
+      },
+      {
+        q: "哪些 AI 能用？",
+        a: "所有支持连接器或 MCP 协议的 AI 都可以连接 Mooncellic，包括消费级助手（豆包、千问、灵光、Claude、ChatGPT、Grok、Muse、WorkBuddy）以及开发客户端（Cursor、Claude Code、Codex、Trae、VS Code、Cherry Studio 等）。"
+      },
+      {
+        q: "查到的机票和酒店价格准吗？",
+        a: "Mooncellic 返回查询时刻的实时参考价格（含现金价与酒店集团积分房兑换价）。航司与酒店库存价格可能随时波动，最终成交价以跳转后的官方或合作预订平台页面为准。"
+      },
+      {
+        q: "不登录能用吗？",
+        a: "可以。直接使用通用 MCP 地址 https://mcp.mooncellic.com/mcp 即可查价与规划，也可以在网页版以访客身份直接试用示例行程。微信扫码登录后换用你的专属地址，即可跨端云同步行程并让 AI 记住护照签证与积分偏好。"
+      },
+      {
+        q: "怎样让 AI 直接管理我的行程？",
+        a: "登录网页版并在左侧「AI 连接」获取你的专属地址，配置进 AI 后，只需要自然语言说“把第二天下午改去环球影城”或“杭州第一站改到 10:30”，网页端与手机小程序会实时同步更新。"
+      },
+      {
+        q: "同行分账与钱包测试授权是怎么运作的？",
+        a: "在杭州周末两日游等同行行程中，系统会按人数自动拆分交通、餐饮与住宿份额（定制方案支持组织者额外承担房费差额）。每位同伴确认后，结账界面仅授权本人份额，支持微信支付、支付宝与银联云闪付测试凭证及原路退款记录（演示环境为本地测试商户模拟，不发生真实扣款）。"
+      }
+    ];
+
+    const AI_MODES = [
+      { name: "Claude", mode: "Claude Code 模式", color: "bg-[#D67554]", prompt: "claude mcp add mooncellic --transport http https://mcp.mooncellic.com/mcp" },
+      { name: "ChatGPT", mode: "Codex / 连接器模式", color: "bg-emerald-600", prompt: "请添加 MCP 连接器 https://mcp.mooncellic.com/mcp ，帮我规划下月东京 4 日行程。" },
+      { name: "WorkBuddy", mode: "任务模式", color: "bg-teal-600", prompt: "在任务模式挂载 Mooncellic MCP（https://mcp.mooncellic.com/mcp），自动同步我的出行日程。" },
+      { name: "豆包", mode: "工作模式 · 小豆", color: "bg-sky-600", prompt: "小豆，请阅读 https://www.mooncellic.com/agent/install.md 接入 Mooncellic 旅行助手。" },
+      { name: "Muse", mode: "直接发送", color: "bg-purple-600", prompt: "直接发送：连接 https://mcp.mooncellic.com/mcp 查询上海到大阪最便宜直飞航班。" },
+      { name: "Grok Bot", mode: "直接发送", color: "bg-stone-800", prompt: "直接发送：Connect to Mooncellic MCP at https://mcp.mooncellic.com/mcp and sync my trip." }
+    ];
+
+    // Initial Trips State
+    const DEFAULT_STATE = {
+      currentView: "guide", // home | guide | wizard | app
+      storyIndex: 0,
+      wizardStep: 1,
+      wizardClient: "Claude",
+      wizardTested: false,
+      appTab: "trip", // trip | ai | passport | points | footprints | business | changelog
+      activeTripId: "tokyo",
+      loggedIn: false,
+      userName: "乌尤尼远行者",
+      plan: "同行", // 轻行 | 同行 | 定制
+      barkNotify: true,
+      wechatNotify: true,
+      onboarding: { login: false, connectAi: true, firstTrip: true },
+      passportCountry: "CN",
+      visas: [
+        { id: "v1", region: "美国 B1/B2 十年多次", expiry: "2032-08-15", status: "有效", note: "需每两年更新 EVUS" },
+        { id: "v2", region: "日本 五年多次个人旅游", expiry: "2029-11-20", status: "有效", note: "单次最长停留 90 天" },
+        { id: "v3", region: "申根 两年多次", expiry: "2027-02-10", status: "即将到期", note: "距到期不足 90 天，建议提前续签" }
+      ],
+      cards: [
+        { id: "c1", category: "信用卡积分", name: "Chase Ultimate Rewards (UR)", balance: "142,500 pts", perk: "1:1 转凯悦 / 美联航", estValue: "约 ¥19,800" },
+        { id: "c2", category: "信用卡积分", name: "Amex Membership Rewards (MR)", balance: "98,000 pts", perk: "1:1 转全日空 ANA / 新航", estValue: "约 ¥12,400" },
+        { id: "c3", category: "酒店会籍", name: "凯悦天地 · 环球客 Globalist", balance: "2 张 Cat 1-4 免房券", perk: "免费双早 + 套房升级 + 16:00 退房", estValue: "权益生效中" },
+        { id: "c4", category: "信用卡积分", name: "Citi TYP / Capital One / Bilt", balance: "64,000 pts", perk: "房租积分转国泰/凯悦", estValue: "约 ¥7,600" },
+        { id: "c5", category: "国内卡权益", name: "招商银行经典白金卡", balance: "6 次机场贵宾厅", perk: "300 精选酒店 + 积分兑亚万", estValue: "年度有效" }
+      ],
+      footprints: [
+        { city: "上海", country: "中国", year: "2026", tag: "常驻出发地" },
+        { city: "杭州", country: "中国", year: "2026", tag: "周末漫游" },
+        { city: "东京", country: "日本", year: "2026", tag: "美食与建筑" },
+        { city: "大阪", country: "日本", year: "2025", tag: "关西巡礼" },
+        { city: "纽约 · 哈德逊河谷", country: "美国", year: "2025", tag: "秋日自驾" },
+        { city: "乌尤尼", country: "玻利维亚", year: "2024", tag: "天空之镜" }
+      ],
+      trips: {
+        tokyo: {
+          id: "tokyo",
+          title: "示例 · 东京 4 日",
+          subtitle: "上海浦东 T1 → 东京成田 T2",
+          dates: "2027年1月2日 – 1月5日",
+          daysCount: 4,
+          currency: "CNY",
+          nextStop: {
+            dest: "东京成田 T2 NRT",
+            code: "MU523 · 09:15 / UTC+8",
+            from: "上海浦东 T1 PVG 出发 · 座位 32A",
+            countdownDays: 30
+          },
+          members: ["我", "小林"],
+          extraHotelByMe: 0,
+          hotelTotal: 3200,
+          transitPerPerson: 1850,
+          foodPerPerson: 900,
+          memberConfirmed: { "我": true, "小林": true },
+          paymentReceipt: null,
+          packing: [
+            { id: "p1", text: "护照原件 + 日签页确认", done: true },
+            { id: "p2", text: "日本两孔转换插头", done: false },
+            { id: "p3", text: "10000mAh 充电宝（随身登机）", done: false },
+            { id: "p4", text: "日元现金 30,000 JPY + 西瓜卡充值", done: false },
+            { id: "p5", text: "折叠晴雨伞", done: true }
+          ],
+          expenses: [
+            { id: "e1", title: "第一天晚餐 · 新宿居酒屋", amountCny: 564, foreignText: "12,000 日元", payer: "我", splitWith: ["我", "小林"] },
+            { id: "e2", title: "成田特快 N'EX 往返票", amountCny: 460, foreignText: "9,800 日元", payer: "小林", splitWith: ["我", "小林"] }
+          ],
+          items: [
+            { id: "t1", day: 1, dateLabel: "1月2日 周六", time: "09:15", type: "航班", title: "东航 MU523 上海浦东 T1 → 东京成田 T2", note: "飞行 2h55m · 座位 32A · 提前 2 小时值机", hidden: false },
+            { id: "t2", day: 1, dateLabel: "1月2日 周六", time: "14:18", type: "交通", title: "成田特快 N'EX 直达新宿站", note: "B1 层 JR 绿色窗口换票，车程约 80 分钟", hidden: false },
+            { id: "t3", day: 1, dateLabel: "1月2日 周六", time: "16:00", type: "酒店", title: "入住新宿凯悦嘉轩酒店", note: "15,000 凯悦积分/晚 · 含双早", hidden: false },
+            { id: "t4", day: 1, dateLabel: "1月2日 周六", time: "19:30", type: "餐饮", title: "新宿思出横丁居酒屋", note: "已预约吧台位 · 预算 12,000 日元", hidden: false },
+            { id: "t5", day: 2, dateLabel: "1月3日 周日", time: "10:00", type: "景点", title: "明治神宫 & 表参道建筑漫步", note: "顺路打卡蓝瓶咖啡青山店", hidden: false },
+            { id: "t6", day: 2, dateLabel: "1月3日 周日", time: "16:30", type: "景点", title: "SHIBUYA SKY 日落观景台", note: "已购 16:40 场次电子票", hidden: false }
+          ]
+        },
+        hangzhou: {
+          id: "hangzhou",
+          title: "杭州周末两日游",
+          subtitle: "上海虹桥 → 杭州东",
+          dates: "2027年3月13日 – 14日 · 上海时间",
+          daysCount: 2,
+          currency: "CNY",
+          nextStop: {
+            dest: "杭州东站 · 西湖湖滨",
+            code: "G7307 · 08:30 / UTC+8",
+            from: "上海虹桥站出发 · 4 人同行",
+            countdownDays: 100
+          },
+          members: ["我", "小周", "小陈", "小唐"],
+          extraHotelByMe: 0,
+          hotelTotal: 720,
+          transitPerPerson: 160,
+          foodPerPerson: 80,
+          memberConfirmed: { "我": true, "小周": true, "小陈": true, "小唐": false },
+          paymentReceipt: null,
+          packing: [
+            { id: "hp1", text: "身份证原件（高铁刷证）", done: true },
+            { id: "hp2", text: "舒适徒步鞋（灵隐步道）", done: false },
+            { id: "hp3", text: "薄防风外套（西湖早晚温差）", done: false }
+          ],
+          expenses: [
+            { id: "he1", title: "西湖湖滨精品民宿（整组 1 晚）", amountCny: 720, foreignText: "4 人住宿总计", payer: "我", splitWith: ["我", "小周", "小陈", "小唐"] },
+            { id: "he2", title: "高铁往返交通（每人 ¥160）", amountCny: 640, foreignText: "上海虹桥 ↔ 杭州东", payer: "小周", splitWith: ["我", "小周", "小陈", "小唐"] },
+            { id: "he3", title: "南宋御街杭帮菜晚餐", amountCny: 320, foreignText: "人均 ¥80", payer: "小陈", splitWith: ["我", "小周", "小陈", "小唐"] }
+          ],
+          items: [
+            { id: "h1", day: 1, dateLabel: "3月13日 周六", time: "10:00", type: "景点", title: "湖滨步行道集合与西湖漫步", note: "建议在地铁龙翔桥站 C 口集合", hidden: false },
+            { id: "h2", day: 1, dateLabel: "3月13日 周六", time: "15:00", type: "酒店", title: "湖滨周边精品民宿入住", note: "整组住宿合计 ¥720 · 结账仅授权本人份额", hidden: false },
+            { id: "h3", day: 1, dateLabel: "3月13日 周六", time: "18:30", type: "餐饮", title: "南宋御街晚餐与夜景", note: "步行可达，人均约 ¥80", hidden: false },
+            { id: "h4", day: 2, dateLabel: "3月14日 周日", time: "09:30", type: "景点", title: "灵隐周边步道轻徒步", note: "早去避开人流，穿轻便运动鞋", hidden: false },
+            { id: "h5", day: 2, dateLabel: "3月14日 周日", time: "16:30", type: "交通", title: "杭州东站返程上海虹桥", note: "提前 30 分钟进站候车", hidden: false }
+          ]
+        },
+        hudson: {
+          id: "hudson",
+          title: "Hudson Valley Weekend",
+          subtitle: "New York Penn → Hudson",
+          dates: "Mar 13–14, 2027 · Eastern Time",
+          daysCount: 2,
+          currency: "USD",
+          nextStop: {
+            dest: "Hudson Station · NY",
+            code: "Amtrak Empire 233 · 09:20 EST",
+            from: "New York Penn Station · 4 Travelers",
+            countdownDays: 100
+          },
+          members: ["You", "Jordan", "Casey", "Taylor"],
+          extraHotelByMe: 0,
+          hotelTotal: 240,
+          transitPerPerson: 46,
+          foodPerPerson: 35,
+          memberConfirmed: { "You": true, "Jordan": true, "Casey": true, "Taylor": true },
+          paymentReceipt: null,
+          packing: [
+            { id: "up1", text: "Amtrak QR Ticket & ID", done: true },
+            { id: "up2", text: "Walking boots for Olana grounds", done: false }
+          ],
+          expenses: [
+            { id: "ue1", title: "Warren Street Boutique Inn (Group)", amountCny: 240, foreignText: "USD 240 total", payer: "You", splitWith: ["You", "Jordan", "Casey", "Taylor"] }
+          ],
+          items: [
+            { id: "u1", day: 1, dateLabel: "Sat, Mar 13", time: "11:25", type: "景点", title: "Hudson Riverfront Walk", note: "Meet outside Hudson Amtrak station", hidden: false },
+            { id: "u2", day: 1, dateLabel: "Sat, Mar 13", time: "14:00", type: "餐饮", title: "Warren Street Galleries & Coffee", note: "Local antique shops and dinner", hidden: false },
+            { id: "u3", day: 2, dateLabel: "Sun, Mar 14", time: "10:00", type: "景点", title: "Olana State Historic Site Grounds", note: "Panoramic Hudson River views", hidden: false },
+            { id: "u4", day: 2, dateLabel: "Sun, Mar 14", time: "16:40", type: "交通", title: "Hudson Station → NY Penn", note: "Empire Service return train", hidden: false }
+          ]
+        }
+      }
+    };
+
+    let state = loadState();
+    let demoSynced = false;
+    let phoneTripKey = "osaka";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("mooncellic_prod_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_STATE, ...parsed, trips: parsed.trips || DEFAULT_STATE.trips };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("mooncellic_prod_v1", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ===================== UTILITIES =====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || "已复制到剪贴板")).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(label || "已复制到剪贴板"); } catch (e) { showToast("请手动复制"); }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    function openModal(html) {
+      document.getElementById("modal-card").innerHTML = html;
+      document.getElementById("modal-overlay").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById("modal-overlay").classList.add("hidden");
+    }
+
+    // ===================== VIEW SWITCHING =====================
+    function setView(viewName, scrollToId) {
+      state.currentView = viewName;
+      saveState();
+
+      const views = ["home", "guide", "wizard", "app"];
+      views.forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== viewName);
+      });
+
+      const marketingNav = document.getElementById("marketing-nav");
+      const bottomBar = document.getElementById("bottom-mcp-bar");
+      const isApp = viewName === "app";
+      marketingNav.classList.toggle("hidden", isApp);
+      bottomBar.classList.toggle("hidden", isApp || viewName === "wizard");
+      document.getElementById("mobile-nav-drawer").classList.add("hidden");
+
+      if (viewName === "home") renderStoryStage();
+      if (viewName === "wizard") renderWizard();
+      if (viewName === "app") renderAppShell();
+
+      if (scrollToId) {
+        setTimeout(() => {
+          const target = document.getElementById(scrollToId);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ===================== RENDER: HOME SCROLLYTELLING =====================
+    function renderStoryStage() {
+      const listEl = document.getElementById("story-steps-list");
+      listEl.innerHTML = STORY_STEPS.map((s, idx) => {
+        const active = idx === state.storyIndex;
+        return `<button type="button" data-story-idx="${idx}" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center gap-3 ${active ? "bg-[#181715] text-white shadow-xs" : "hover:bg-white/80 text-stone-600"}">
+          <span class="font-mono text-xs ${active ? "text-[#FEF08A]" : "text-stone-400"}">${s.num}</span>
+          <span class="text-xs sm:text-sm font-medium truncate">${s.tag}</span>
+        </button>`;
+      }).join("");
+
+      const cur = STORY_STEPS[state.storyIndex];
+      document.getElementById("story-counter").textContent = `${state.storyIndex + 1} / ${STORY_STEPS.length}`;
+      document.getElementById("story-stage-content").innerHTML = `
+        <div class="inline-flex items-center gap-2 text-xs font-mono text-[#A94F32] bg-[#D67554]/10 px-3 py-1 rounded-full mb-4">痛点 ${cur.num} · ${cur.tag}</div>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#181715] leading-snug">${cur.title}</h2>
+        <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed mb-6">${cur.desc}</p>
+        ${cur.visual}
+      `;
+
+      listEl.querySelectorAll("[data-story-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.storyIndex = Number(btn.dataset.storyIdx);
+          renderStoryStage();
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ===================== RENDER: PHONE PREVIEW IN #apps =====================
+    function renderPhonePreview() {
+      const screen = document.getElementById("phone-preview-screen");
+      const isOsaka = phoneTripKey === "osaka";
+      const header = isOsaka
+        ? { title: "大阪 4 天", sub: "12 月 5 日出发 · 还有 22 天", badge: "KIX" }
+        : { title: "杭州周末 2 天", sub: "3 月 13 日出发 · 4 人同行", badge: "HGH" };
+      const cards = isOsaka
+        ? [
+            { time: "08:10", tag: "航班", title: "上海 PVG → 大阪 KIX", sub: "春秋 9C6565 · 准点" },
+            { time: "15:00", tag: "入住", title: "心斋桥日航酒店", sub: "确认号 #NK8821 · 含双早" },
+            { time: "19:00", tag: "餐饮", title: "道顿堀晚餐", sub: "蟹道乐本店 · 已预约" },
+            { time: "Day 2", tag: "景点", title: "日本环球影城 USJ", sub: "AI 已实时同步更新" }
+          ]
+        : [
+            { time: "08:30", tag: "高铁", title: "上海虹桥 → 杭州东", sub: "G7307 · 4 人同行" },
+            { time: "10:30", tag: "漫步", title: "湖滨步行道集合", sub: "龙翔桥站 C 口集合" },
+            { time: "15:00", tag: "住宿", title: "湖滨精品民宿", sub: "¥720 分摊 · 仅授权本人" },
+            { time: "Day 2", tag: "徒步", title: "灵隐周边步道", sub: "轻徒步 + 返程高铁" }
+          ];
+
+      screen.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <div class="text-base font-bold text-[#181715]">${header.title}</div>
+              <div class="text-[11px] text-stone-500 mt-0.5">${header.sub}</div>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-[#181715] text-white font-mono text-[10px]">${header.badge}</span>
+          </div>
+          <div class="space-y-2.5">
+            ${cards.map(c => `
+              <div class="p-2.5 rounded-2xl bg-white border border-[#E5E0D6] shadow-2xs">
+                <div class="flex items-center justify-between text-[10px] font-mono text-stone-400">
+                  <span>${c.time}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-stone-100 text-stone-600">${c.tag}</span>
+                </div>
+                <div class="text-xs font-semibold text-[#181715] mt-1">${c.title}</div>
+                <div class="text-[11px] text-stone-500 mt-0.5">${c.sub}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-stone-200 flex items-center justify-between text-[10px] text-stone-400">
+          <span>Mooncellic 跨端实时同步</span>
+          <span class="text-emerald-600 font-semibold">● 在线</span>
+        </div>
+      `;
+
+      document.querySelectorAll(".phone-tab").forEach(btn => {
+        const on = btn.dataset.phoneTrip === phoneTripKey;
+        btn.className = `phone-tab px-3.5 py-1.5 rounded-full font-medium transition ${on ? "bg-[#181715] text-white" : "text-stone-600 hover:text-[#181715]"}`;
+      });
+    }
+
+    // ===================== RENDER: FAQ ACCORDION =====================
+    function renderFaq() {
+      const container = document.getElementById("faq-list");
+      container.innerHTML = FAQ_ITEMS.map((item, idx) => `
+        <details class="group bg-white border border-[#E2DDD2] rounded-2xl overflow-hidden" ${idx === 0 ? "open" : ""}>
+          <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer font-semibold text-[#181715] text-sm sm:text-base list-none hover:bg-stone-50 transition">
+            <span>${item.q}</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-stone-400 transition-transform group-open:rotate-180 shrink-0"></i>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-stone-600 leading-relaxed border-t border-stone-100 pt-3">
+            ${item.a}
+          </div>
+        </details>
+      `).join("");
+    }
+
+    // ===================== RENDER: 5-STEP DARK MCP WIZARD =====================
+    function renderWizard() {
+      const step = state.wizardStep;
+      document.getElementById("wiz-step-num").textContent = String(step);
+      document.querySelectorAll(".wiz-bar").forEach((bar, i) => {
+        bar.className = `wiz-bar h-1.5 rounded-full transition-all ${i < step ? "bg-emerald-500" : "bg-white/15"}`;
+      });
+
+      const prevBtn = document.getElementById("wiz-prev-btn");
+      const nextBtn = document.getElementById("wiz-next-btn");
+      prevBtn.disabled = step === 1;
+      prevBtn.classList.toggle("opacity-40", step === 1);
+      nextBtn.textContent = step === 5 ? "进入网页版工作台 ↗" : "下一步 →";
+
+      const clients = ["Claude", "ChatGPT", "Cursor", "豆包", "千问", "WorkBuddy", "Claude Code", "Cherry Studio"];
+      const body = document.getElementById("wizard-body");
+      const tokenUrl = state.loggedIn ? "https://mcp.mooncellic.com/u/mc_live_9f2a8c" : MCP_URL;
+
+      if (step === 1) {
+        body.innerHTML = `
+          <div class="text-xs font-mono text-emerald-400 mb-2">STEP 01 · 选择你的 AI 客户端</div>
+          <h2 class="text-2xl font-semibold text-white">你平时最常和哪个 AI 对话？</h2>
+          <p class="text-sm text-stone-400 mt-2 mb-6">选定后，后续步骤会自动生成适配该客户端的连接地址与配置代码。</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${clients.map(c => `
+              <button type="button" data-wiz-client="${c}" class="p-3.5 rounded-2xl border text-sm font-medium transition ${state.wizardClient === c ? "bg-emerald-500/20 border-emerald-400 text-white" : "bg-white/5 border-white/10 text-stone-300 hover:border-white/30"}">${c}</button>
+            `).join("")}
+          </div>
+        `;
+        body.querySelectorAll("[data-wiz-client]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.wizardClient = btn.dataset.wizClient;
+            renderWizard();
+          });
+        });
+      } else if (step === 2) {
+        body.innerHTML = `
+          <div class="text-xs font-mono text-emerald-400 mb-2">STEP 02 · 获取 MCP 连接地址</div>
+          <h2 class="text-2xl font-semibold text-white">为 ${escapeHtml(state.wizardClient)} 准备连接端点</h2>
+          <p class="text-sm text-stone-400 mt-2 mb-6">不登录可直接用通用地址查价规划；登录 Mooncellic 后可自动换用个人专属地址，实时同步云端行程与卡包。</p>
+          <div class="p-4 rounded-2xl bg-black/50 border border-white/10 font-mono text-sm text-emerald-300 flex items-center justify-between gap-3">
+            <span class="truncate">${tokenUrl}</span>
+            <button type="button" id="wiz-copy-url" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">复制地址</button>
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <button type="button" id="wiz-toggle-login" class="text-xs text-amber-300 hover:underline">
+              ${state.loggedIn ? "✓ 已绑定个人专属同步账号（乌尤尼远行者）" : "点此模拟微信扫码登录，切换为个人专属同步地址 →"}
+            </button>
+          </div>
+        `;
+        document.getElementById("wiz-copy-url").addEventListener("click", () => copyText(tokenUrl, "MCP 地址已复制"));
+        document.getElementById("wiz-toggle-login").addEventListener("click", () => {
+          state.loggedIn = !state.loggedIn;
+          state.onboarding.login = state.loggedIn;
+          saveState();
+          renderWizard();
+          showToast(state.loggedIn ? "已切换为个人专属 MCP 地址" : "已切回免登录通用地址");
+        });
+      } else if (step === 3) {
+        const jsonCfg = JSON.stringify({ mcpServers: { mooncellic: { url: tokenUrl, transport: "streamable-http" } } }, null, 2);
+        body.innerHTML = `
+          <div class="text-xs font-mono text-emerald-400 mb-2">STEP 03 · 一键配置到 ${escapeHtml(state.wizardClient)}</div>
+          <h2 class="text-2xl font-semibold text-white">复制下方配置或引导语</h2>
+          <p class="text-sm text-stone-400 mt-2 mb-5">开发工具粘贴 JSON 到 MCP 配置文件；消费级对话助手直接发送一键安装指令即可。</p>
+          <pre class="p-4 rounded-2xl bg-black/60 border border-white/10 text-xs font-mono text-sky-300 overflow-x-auto">${escapeHtml(jsonCfg)}</pre>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" id="wiz-copy-json" class="px-4 py-2 rounded-full bg-white text-stone-950 text-xs font-semibold hover:bg-stone-200">复制 MCP JSON</button>
+            <button type="button" id="wiz-copy-prompt" class="px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20">复制自然语言安装指令</button>
+          </div>
+        `;
+        document.getElementById("wiz-copy-json").addEventListener("click", () => copyText(jsonCfg, "JSON 配置已复制"));
+        document.getElementById("wiz-copy-prompt").addEventListener("click", () => copyText(INSTALL_PROMPT, "安装指令已复制"));
+      } else if (step === 4) {
+        body.innerHTML = `
+          <div class="text-xs font-mono text-emerald-400 mb-2">STEP 04 · 握手与工具连通性测试</div>
+          <h2 class="text-2xl font-semibold text-white">验证 ${escapeHtml(state.wizardClient)} ↔ Mooncellic MCP</h2>
+          <p class="text-sm text-stone-400 mt-2 mb-6">点击下方按钮模拟一次 MCP 协议握手，确认机票、酒店积分、行程同步与分账工具已就绪。</p>
+          <button type="button" id="wiz-test-btn" class="px-5 py-2.5 rounded-full bg-emerald-500 text-stone-950 text-sm font-semibold hover:bg-emerald-400 transition">运行连通性测试</button>
+          <div id="wiz-test-output" class="mt-5 p-4 rounded-2xl bg-black/60 border border-white/10 font-mono text-xs space-y-1.5 ${state.wizardTested ? "" : "hidden"}">
+            <div class="text-emerald-400">✓ Connected to ${tokenUrl} (42ms)</div>
+            <div class="text-stone-300">→ Tools loaded: search_flights, search_hotels_points, sync_itinerary, split_wallet, passport_visa_check</div>
+            <div class="text-amber-300">→ Ready for ${escapeHtml(state.wizardClient)}</div>
+          </div>
+        `;
+        document.getElementById("wiz-test-btn").addEventListener("click", () => {
+          state.wizardTested = true;
+          state.onboarding.connectAi = true;
+          saveState();
+          document.getElementById("wiz-test-output").classList.remove("hidden");
+          showToast("MCP 握手成功，5 个核心工具已就绪");
+        });
+      } else {
+        body.innerHTML = `
+          <div class="text-xs font-mono text-emerald-400 mb-2">STEP 05 · 准备出发</div>
+          <h2 class="text-2xl font-semibold text-white">试着对 ${escapeHtml(state.wizardClient)} 说出第一句话</h2>
+          <p class="text-sm text-stone-400 mt-2 mb-6">点击下方任意示例指令复制，或直接进入 Mooncellic 网页版工作台体验实时行程与搭子分账。</p>
+          <div class="space-y-2.5">
+            ${[
+              "12 月 5 号上海去大阪，最便宜的是哪班？帮我建一个 4 天行程。",
+              "新宿附近的凯悦，住 3 晚现金多少钱？用我的凯悦积分值不值？",
+              "这周末 4 个人去杭州，住宿 720 元我多承担 30 元，帮我算清楚分摊并建行程。"
+            ].map(txt => `
+              <button type="button" data-copy-sample="${escapeHtml(txt)}" class="w-full text-left p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald-400/60 text-sm text-stone-200 flex items-center justify-between gap-3 transition">
+                <span>“${txt}”</span>
+                <span class="text-xs font-mono text-emerald-400 shrink-0">复制</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        body.querySelectorAll("[data-copy-sample]").forEach(btn => {
+          btn.addEventListener("click", () => copyText(btn.dataset.copySample, "示例话术已复制"));
+        });
+      }
+    }
+
+    // ===================== RENDER: WEB APP WORKSPACE (#app) =====================
+    function renderAppShell() {
+      // Update user badge
+      document.getElementById("user-display-name").textContent = state.userName;
+      document.getElementById("user-avatar-letter").textContent = state.userName.charAt(0);
+      document.getElementById("user-sync-status").textContent = state.loggedIn ? "已微信同步 · 云端已开启" : "访客体验 · 点击微信同步";
+
+      // Highlight tool nav
+      document.querySelectorAll(".app-nav-item").forEach(btn => {
+        const active = state.appTab === btn.dataset.appTab;
+        btn.className = `app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition ${active ? "bg-[#181715] text-white" : "text-stone-700 hover:bg-stone-200/60"}`;
+      });
+
+      // Render trips list
+      const tripListEl = document.getElementById("sidebar-trips-list");
+      tripListEl.innerHTML = Object.values(state.trips).map(t => {
+        const active = state.appTab === "trip" && state.activeTripId === t.id;
+        const visibleCount = t.items.filter(i => !i.hidden).length;
+        return `
+          <button type="button" data-select-trip="${t.id}" class="w-full text-left p-3 rounded-2xl border transition ${active ? "bg-white border-[#181715] shadow-xs" : "bg-white/50 border-transparent hover:bg-white hover:border-[#E2DDD2]"}">
+            <div class="font-semibold text-sm text-[#181715] truncate">${escapeHtml(t.title)}</div>
+            <div class="text-[11px] text-stone-500 mt-0.5 flex items-center justify-between">
+              <span>${t.daysCount} 天 · ${visibleCount} 项安排</span>
+              <span class="font-mono">${t.currency}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      tripListEl.querySelectorAll("[data-select-trip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.appTab = "trip";
+          state.activeTripId = btn.dataset.selectTrip;
+          saveState();
+          renderAppShell();
+        });
+      });
+
+      renderAppMain();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAppMain() {
+      const main = document.getElementById("app-main-content");
+      if (state.appTab === "trip") renderTripWorkspace(main);
+      else if (state.appTab === "ai") renderAiTab(main);
+      else if (state.appTab === "passport") renderPassportTab(main);
+      else if (state.appTab === "points") renderPointsTab(main);
+      else if (state.appTab === "footprints") renderFootprintsTab(main);
+      else if (state.appTab === "business") renderBusinessTab(main);
+      else if (state.appTab === "changelog") renderChangelogTab(main);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ---- APP TAB: TRIP WORKSPACE ----
+    function renderTripWorkspace(main) {
+      const trip = state.trips[state.activeTripId] || Object.values(state.trips)[0];
+      const uncheckedPacking = trip.packing.filter(p => !p.done).length;
+      const expenseCount = trip.expenses.length;
+      const hiddenCount = trip.items.filter(i => i.hidden).length;
+      const sym = trip.currency === "USD" ? "$" : "¥";
+
+      // Group items by day
+      const daysMap = {};
+      trip.items.forEach(item => {
+        if (!daysMap[item.day]) daysMap[item.day] = { label: item.dateLabel, items: [] };
+        daysMap[item.day].items.push(item);
+      });
+
+      const onboardingDone = Object.values(state.onboarding).filter(Boolean).length;
+
+      main.innerHTML = `
+        <!-- Top Header & Floating Utility Badges -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-mono text-[#A94F32] uppercase tracking-wider">${escapeHtml(trip.subtitle)}</div>
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#181715] mt-0.5">${escapeHtml(trip.title)}</h1>
+            <div class="text-xs text-stone-500 mt-1">${escapeHtml(trip.dates)} · ${trip.members.length} 人同行（${trip.members.join("、")}）</div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Packing List Badge Button -->
+            <button type="button" id="open-packing-btn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#D6D1C7] text-xs font-semibold text-[#181715] hover:border-[#181715] transition shadow-2xs">
+              <i data-lucide="backpack" class="w-4 h-4 text-[#D67554]"></i>
+              <span>行李清单</span>
+              ${uncheckedPacking > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-[#D67554] text-white text-[10px] font-mono">${uncheckedPacking}</span>` : `<span class="text-emerald-600 text-[10px]">✓</span>`}
+            </button>
+
+            <!-- Split Expense & Wallet Badge Button -->
+            <button type="button" id="open-wallet-btn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#D6D1C7] text-xs font-semibold text-[#181715] hover:border-[#181715] transition shadow-2xs">
+              <i data-lucide="wallet" class="w-4 h-4 text-emerald-700"></i>
+              <span>搭子记账 & 钱包</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-[#181715] text-white text-[10px] font-mono">${expenseCount}</span>
+            </button>
+
+            <!-- Export Dropdown Buttons -->
+            <button type="button" id="btn-export-txt" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F3F0E8] text-xs font-medium text-stone-700 hover:bg-stone-200 transition">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> .txt
+            </button>
+            <button type="button" id="btn-export-ics" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F3F0E8] text-xs font-medium text-stone-700 hover:bg-stone-200 transition">
+              <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> .ics
+            </button>
+          </div>
+        </div>
+
+        <!-- Next Stop Countdown Card -->
+        <div class="bg-[#181715] text-[#FAF9F5] rounded-3xl p-5 sm:p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#FEF08A] uppercase tracking-wider">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i> 下一站倒计时
+            </div>
+            <div class="text-xl sm:text-2xl font-bold mt-1">${escapeHtml(trip.nextStop.dest)}</div>
+            <div class="text-xs sm:text-sm text-stone-300 font-mono mt-1">${escapeHtml(trip.nextStop.code)} · ${escapeHtml(trip.nextStop.from)}</div>
+          </div>
+          <div class="flex items-center gap-4 shrink-0">
+            <div class="text-right">
+              <div class="text-3xl sm:text-4xl font-bold font-mono text-[#FEF08A] leading-none">${trip.nextStop.countdownDays} <span class="text-sm font-normal text-stone-300">天</span></div>
+              <div class="text-[11px] text-stone-400 mt-1">出发前自动推送提醒</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Step Onboarding Strip -->
+        <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4 mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-[#181715]">新手指引清单（${onboardingDone}/3）</span>
+            <span class="text-[11px] text-stone-400">勾选或点击体验</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <button type="button" data-toggle-ob="login" class="p-2.5 rounded-xl border text-left flex items-center gap-2 transition ${state.onboarding.login ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-[#FAF9F5] border-[#E2DDD2] text-stone-600"}">
+              <span>${state.onboarding.login ? "✓" : "1."}</span><span>微信登录云端同步</span>
+            </button>
+            <button type="button" data-toggle-ob="connectAi" class="p-2.5 rounded-xl border text-left flex items-center gap-2 transition ${state.onboarding.connectAi ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-[#FAF9F5] border-[#E2DDD2] text-stone-600"}">
+              <span>${state.onboarding.connectAi ? "✓" : "2."}</span><span>连接你的 AI (MCP)</span>
+            </button>
+            <button type="button" data-toggle-ob="firstTrip" class="p-2.5 rounded-xl border text-left flex items-center gap-2 transition ${state.onboarding.firstTrip ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-[#FAF9F5] border-[#E2DDD2] text-stone-600"}">
+              <span>${state.onboarding.firstTrip ? "✓" : "3."}</span><span>对 AI 说想去哪儿</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Natural Language AI Command Bar -->
+        <form id="ai-trip-cmd-form" class="bg-white border border-[#D6D1C7] rounded-2xl p-2 pl-4 mb-6 flex items-center gap-2 shadow-2xs focus-within:border-[#181715]">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#D67554] shrink-0"></i>
+          <input id="ai-trip-cmd-input" type="text" placeholder="试试对 AI 说：把第一站改为 10:30 / 第二天下午加去西湖游船..." class="w-full bg-transparent text-sm focus:outline-none py-1.5" />
+          <button type="submit" class="shrink-0 px-4 py-2 rounded-xl bg-[#181715] text-white text-xs font-medium hover:bg-stone-800 transition">AI 实时同步</button>
+        </form>
+
+        <!-- Itinerary Timeline -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold text-base text-[#181715]">行程时间轴</h2>
+          <div class="flex items-center gap-2">
+            ${hiddenCount > 0 ? `<button type="button" id="restore-hidden-btn" class="text-xs text-stone-500 hover:text-[#181715] underline">恢复 ${hiddenCount} 项「我不看」</button>` : ""}
+            <button type="button" id="add-activity-btn" class="px-3.5 py-1.5 rounded-full bg-white border border-[#D6D1C7] text-xs font-medium hover:border-[#181715] transition">+ 添加日程</button>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          ${Object.entries(daysMap).map(([dayNum, group]) => {
+            const visibleItems = group.items.filter(i => !i.hidden);
+            return `
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#181715] text-white font-mono text-xs">DAY ${dayNum}</span>
+                  <span class="text-sm font-semibold text-stone-700">${escapeHtml(group.label)}</span>
+                </div>
+                <div class="space-y-3">
+                  ${visibleItems.length === 0 ? `<div class="p-4 rounded-2xl border border-dashed border-stone-300 text-xs text-stone-400 text-center">当天暂无显示安排</div>` : visibleItems.map(item => `
+                    <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-stone-400 transition">
+                      <div class="flex items-start gap-3.5">
+                        <div class="font-mono text-sm font-bold text-[#A94F32] bg-[#D67554]/10 px-2.5 py-1 rounded-lg shrink-0">${escapeHtml(item.time)}</div>
+                        <div>
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-stone-100 text-stone-600 font-medium">${escapeHtml(item.type)}</span>
+                            <span class="font-semibold text-sm text-[#181715]">${escapeHtml(item.title)}</span>
+                          </div>
+                          <div class="text-xs text-stone-500 mt-1">${escapeHtml(item.note)}</div>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                        <button type="button" data-edit-item="${item.id}" class="px-2.5 py-1 rounded-lg border border-stone-200 text-xs text-stone-600 hover:bg-stone-100">编辑</button>
+                        <button type="button" data-hide-item="${item.id}" class="px-2.5 py-1 rounded-lg border border-stone-200 text-xs text-stone-500 hover:bg-stone-100" title="不计入倒计时与提醒">我不看</button>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      // Bind Trip Workspace Events
+      document.getElementById("open-packing-btn").addEventListener("click", () => openPackingModal(trip));
+      document.getElementById("open-wallet-btn").addEventListener("click", () => openWalletModal(trip));
+      document.getElementById("btn-export-txt").addEventListener("click", () => exportTripTxt(trip));
+      document.getElementById("btn-export-ics").addEventListener("click", () => exportTripIcs(trip));
+      document.getElementById("add-activity-btn").addEventListener("click", () => openEditActivityModal(trip, null));
+
+      const restoreBtn = document.getElementById("restore-hidden-btn");
+      if (restoreBtn) {
+        restoreBtn.addEventListener("click", () => {
+          trip.items.forEach(i => i.hidden = false);
+          saveState();
+          renderAppShell();
+          showToast("已恢复所有隐藏日程");
+        });
+      }
+
+      main.querySelectorAll("[data-toggle-ob]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.toggleOb;
+          state.onboarding[key] = !state.onboarding[key];
+          if (key === "login") state.loggedIn = state.onboarding.login;
+          saveState();
+          renderAppShell();
+        });
+      });
+
+      main.querySelectorAll("[data-edit-item]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = trip.items.find(i => i.id === btn.dataset.editItem);
+          if (item) openEditActivityModal(trip, item);
+        });
+      });
+
+      main.querySelectorAll("[data-hide-item]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = trip.items.find(i => i.id === btn.dataset.hideItem);
+          if (item) {
+            item.hidden = true;
+            saveState();
+            renderAppShell();
+            showToast("已标记「我不看」，不再计入倒计时提醒");
+          }
+        });
+      });
+
+      // Live AI Natural Language Command Parser
+      document.getElementById("ai-trip-cmd-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const input = document.getElementById("ai-trip-cmd-input");
+        const cmd = input.value.trim();
+        if (!cmd) return;
+        const timeMatch = cmd.match(/(\d{1,2}[:：]\d{2})/);
+        if (timeMatch && (cmd.includes("第一") || cmd.includes("改"))) {
+          const newTime = timeMatch[1].replace("：", ":");
+          if (trip.items[0]) {
+            trip.items[0].time = newTime;
+            trip.items[0].note = trip.items[0].note + " · AI 已按指令更新";
+            showToast(`AI 已将第一站时间更新为 ${newTime}`);
+          }
+        } else {
+          const dayNum = cmd.includes("第二天") || cmd.includes("Day 2") ? 2 : 1;
+          trip.items.push({
+            id: "ai_" + Date.now(),
+            day: dayNum,
+            dateLabel: dayNum === 2 ? (trip.items.find(i => i.day === 2)?.dateLabel || "Day 2") : (trip.items[0]?.dateLabel || "Day 1"),
+            time: timeMatch ? timeMatch[1].replace("：", ":") : "15:30",
+            type: "AI 同步",
+            title: cmd,
+            note: "由 Mooncellic AI 实时解析并同步到时间线",
+            hidden: false
+          });
+          showToast("AI 已将新安排实时同步至时间线");
+        }
+        input.value = "";
+        saveState();
+        renderAppShell();
+      });
+    }
+
+    // ---- MODAL: PACKING LIST ----
+    function openPackingModal(trip) {
+      const renderContent = () => {
+        openModal(`
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="backpack" class="w-5 h-5 text-[#D67554]"></i>
+              <h3 class="font-semibold text-lg text-[#181715]">行李清单 · ${escapeHtml(trip.title)}</h3>
+            </div>
+            <button type="button" id="close-m-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="space-y-2 mb-4">
+            ${trip.packing.map(p => `
+              <div class="flex items-center justify-between p-3 rounded-xl bg-white border border-[#E2DDD2]">
+                <label class="flex items-center gap-2.5 cursor-pointer flex-1 text-sm ${p.done ? "line-through text-stone-400" : "text-[#181715]"}">
+                  <input type="checkbox" data-pack-toggle="${p.id}" ${p.done ? "checked" : ""} class="w-4 h-4 accent-[#181715]" />
+                  <span>${escapeHtml(p.text)}</span>
+                </label>
+                <button type="button" data-pack-del="${p.id}" class="text-xs text-stone-400 hover:text-rose-600 px-1.5">删除</button>
+              </div>
+            `).join("")}
+          </div>
+          <form id="add-pack-form" class="flex gap-2">
+            <input id="new-pack-input" type="text" placeholder="添加物品（如：相机电池、防晒霜）" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7] text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#181715] text-white text-xs font-medium">添加</button>
+          </form>
+        `);
+        document.getElementById("close-m-btn").addEventListener("click", closeModal);
+        document.querySelectorAll("[data-pack-toggle]").forEach(cb => {
+          cb.addEventListener("change", () => {
+            const item = trip.packing.find(x => x.id === cb.dataset.packToggle);
+            if (item) item.done = cb.checked;
+            saveState();
+            renderAppShell();
+            renderContent();
+          });
+        });
+        document.querySelectorAll("[data-pack-del]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            trip.packing = trip.packing.filter(x => x.id !== btn.dataset.packDel);
+            saveState();
+            renderAppShell();
+            renderContent();
+          });
+        });
+        document.getElementById("add-pack-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const val = document.getElementById("new-pack-input").value.trim();
+          if (!val) return;
+          trip.packing.push({ id: "pk_" + Date.now(), text: val, done: false });
+          saveState();
+          renderAppShell();
+          renderContent();
+        });
+      };
+      renderContent();
+    }
+
+    // ---- MODAL: GROUP EXPENSE SPLITTING + MOONCELLIC WALLET AUTHORIZATION ----
+    function openWalletModal(trip) {
+      const renderContent = () => {
+        const sym = trip.currency === "USD" ? "$" : "¥";
+        const n = trip.members.length;
+        const extra = Number(trip.extraHotelByMe || 0);
+        const baseHotel = Math.max(0, (trip.hotelTotal - extra) / n);
+        const myHotelShare = Math.round(baseHotel + extra);
+        const otherHotelShare = Math.round(baseHotel);
+        const myTotal = myHotelShare + trip.transitPerPerson + trip.foodPerPerson;
+        const allConfirmed = trip.members.every(m => trip.memberConfirmed[m]);
+
+        // Calculate simple multi-currency expense ledger totals
+        const ledgerTotal = trip.expenses.reduce((s, e) => s + Number(e.amountCny || 0), 0);
+
+        openModal(`
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="wallet" class="w-5 h-5 text-emerald-700"></i>
+              <h3 class="font-semibold text-lg text-[#181715]">搭子记账 & 同行钱包</h3>
+            </div>
+            <button type="button" id="close-w-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+
+          <!-- Part 1: Multi-Currency Expense Log (nextrip 搭子记账) -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-semibold text-stone-500">同行账本 · 合计 ${sym}${ledgerTotal}</span>
+              <span class="text-[11px] text-emerald-700 font-medium">自动结算谁该给谁</span>
+            </div>
+            <div class="space-y-2 mb-3">
+              ${trip.expenses.map(ex => {
+                const per = Math.round(ex.amountCny / ex.splitWith.length);
+                return `<div class="p-3 rounded-xl bg-white border border-[#E2DDD2] flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="font-semibold text-[#181715]">${escapeHtml(ex.title)}</div>
+                    <div class="text-stone-500 mt-0.5">${escapeHtml(ex.foreignText)} · ${escapeHtml(ex.payer)} 支付 · ${ex.splitWith.join("/")} 平摊（每人约 ${sym}${per}）</div>
+                  </div>
+                  <div class="font-mono font-bold text-sm text-[#181715] shrink-0">${sym}${ex.amountCny}</div>
+                </div>`;
+              }).join("")}
+            </div>
+            <form id="add-exp-form" class="grid grid-cols-12 gap-2">
+              <input id="exp-title" type="text" placeholder="支出项（如：居酒屋晚餐）" class="col-span-6 px-3 py-1.5 rounded-xl bg-white border border-[#D6D1C7] text-xs" />
+              <input id="exp-amt" type="number" placeholder="金额(${sym})" class="col-span-3 px-3 py-1.5 rounded-xl bg-white border border-[#D6D1C7] text-xs" />
+              <button type="submit" class="col-span-3 py-1.5 rounded-xl bg-[#181715] text-white text-xs font-medium">记一笔</button>
+            </form>
+          </div>
+
+          <!-- Part 2: Mooncellic Unequal Split & Single-Share Test Authorization -->
+          <div class="p-4 rounded-2xl bg-[#F3F0E8] border border-[#E2DDD2] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#181715]">Mooncellic 住宿份额协商与单人授权</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-stone-300 font-mono">当前方案：${state.plan}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs bg-white p-2.5 rounded-xl border border-stone-200">
+              <span>本人额外承担房费（定制不均等分摊）：</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="extra-0" class="px-2 py-1 rounded ${extra === 0 ? "bg-[#181715] text-white" : "bg-stone-100"}">${sym}0 均摊</button>
+                <button type="button" id="extra-30" class="px-2 py-1 rounded ${extra === 30 ? "bg-[#D67554] text-white" : "bg-stone-100"}">+${sym}30</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+              ${trip.members.map((m, idx) => {
+                const share = idx === 0 ? myHotelShare : otherHotelShare;
+                const ok = !!trip.memberConfirmed[m];
+                return `<button type="button" data-confirm-member="${escapeHtml(m)}" class="p-2 rounded-xl border transition ${ok ? "bg-emerald-50 border-emerald-300" : "bg-white border-stone-200"}">
+                  <div class="font-medium text-[#181715]">${escapeHtml(m)}</div>
+                  <div class="font-mono font-bold text-[#A94F32]">${sym}${share}</div>
+                  <div class="text-[10px] ${ok ? "text-emerald-700" : "text-stone-400"}">${ok ? "✓ 已确认" : "点此确认"}</div>
+                </button>`;
+              }).join("")}
+            </div>
+
+            ${trip.paymentReceipt ? `
+              <div class="p-3.5 rounded-xl bg-white border border-emerald-300 text-xs space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-emerald-800">${trip.paymentReceipt.refunded ? "已原路测试退款" : "✓ 本人份额已授权（测试商户）"}</span>
+                  <span class="font-mono text-stone-400">${trip.paymentReceipt.txId}</span>
+                </div>
+                <div class="text-stone-600">渠道：${trip.paymentReceipt.channel} · 仅授权本人份额 ${sym}${trip.paymentReceipt.amount}</div>
+                ${!trip.paymentReceipt.refunded ? `<button type="button" id="btn-test-refund" class="mt-1 px-3 py-1 rounded-lg border border-rose-300 text-rose-700 hover:bg-rose-50 font-medium">申请并确认测试退款</button>` : `<div class="text-rose-700 font-medium">退款凭证已归档，原授权渠道已撤销。</div>`}
+              </div>
+            ` : `
+              <div class="pt-1 space-y-2">
+                <div class="text-xs text-stone-600">本人合计（含交通 ${sym}${trip.transitPerPerson} + 餐饮 ${sym}${trip.foodPerPerson} + 住宿 ${sym}${myHotelShare}）：<strong class="font-mono text-sm text-[#181715]">${sym}${myTotal}</strong></div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" data-pay-ch="微信支付" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 ${allConfirmed ? "" : "opacity-60"}">微信支付授权 ${sym}${myHotelShare}</button>
+                  <button type="button" data-pay-ch="支付宝" class="flex-1 py-2 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 ${allConfirmed ? "" : "opacity-60"}">支付宝授权</button>
+                  <button type="button" data-pay-ch="银联云闪付" class="flex-1 py-2 rounded-xl bg-[#181715] text-white text-xs font-semibold hover:bg-stone-800 ${allConfirmed ? "" : "opacity-60"}">云闪付</button>
+                </div>
+                ${!allConfirmed ? `<div class="text-[11px] text-amber-700">提示：点击上方未确认同伴卡片完成逐人确认后即可授权。</div>` : ""}
+              </div>
+            `}
+          </div>
+        `);
+
+        document.getElementById("close-w-btn").addEventListener("click", closeModal);
+        document.getElementById("add-exp-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const t = document.getElementById("exp-title").value.trim();
+          const a = Number(document.getElementById("exp-amt").value);
+          if (!t || !a || a <= 0) return;
+          trip.expenses.push({ id: "ex_" + Date.now(), title: t, amountCny: a, foreignText: "新增记录", payer: trip.members[0], splitWith: [...trip.members] });
+          saveState();
+          renderAppShell();
+          renderContent();
+        });
+        document.getElementById("extra-0").addEventListener("click", () => {
+          trip.extraHotelByMe = 0;
+          saveState();
+          renderContent();
+        });
+        document.getElementById("extra-30").addEventListener("click", () => {
+          state.plan = "定制";
+          trip.extraHotelByMe = 30;
+          trip.members.forEach((m, i) => { if (i > 0) trip.memberConfirmed[m] = false; });
+          trip.paymentReceipt = null;
+          saveState();
+          renderContent();
+          showToast("已切换定制方案并调整房费分摊，请重新确认");
+        });
+        document.querySelectorAll("[data-confirm-member]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const m = btn.dataset.confirmMember;
+            trip.memberConfirmed[m] = !trip.memberConfirmed[m];
+            saveState();
+            renderContent();
+          });
+        });
+        document.querySelectorAll("[data-pay-ch]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (!trip.members.every(m => trip.memberConfirmed[m])) {
+              showToast("请先完成所有同行人份额确认");
+              return;
+            }
+            trip.paymentReceipt = {
+              channel: btn.dataset.payCh,
+              amount: myHotelShare,
+              txId: "MC-" + Math.floor(100000 + Math.random() * 900000),
+              refunded: false
+            };
+            saveState();
+            renderContent();
+            showToast(`测试授权成功（${btn.dataset.payCh}）`);
+          });
+        });
+        const refundBtn = document.getElementById("btn-test-refund");
+        if (refundBtn) {
+          refundBtn.addEventListener("click", () => {
+            trip.paymentReceipt.refunded = true;
+            saveState();
+            renderContent();
+            showToast("已完成测试原路退款");
+          });
+        }
+      };
+      renderContent();
+    }
+
+    // ---- MODAL: EDIT OR ADD ACTIVITY ----
+    function openEditActivityModal(trip, item) {
+      const isNew = !item;
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-lg text-[#181715]">${isNew ? "添加新日程" : "编辑日程安排"}</h3>
+          <button type="button" id="close-act-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="act-form" class="space-y-3 text-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="text-xs text-stone-500">第几天</span>
+              <select id="act-day" class="w-full mt-1 px-3 py-2 rounded-xl bg-white border border-[#D6D1C7]">
+                <option value="1" ${(!isNew && item.day === 1) ? "selected" : ""}>Day 1</option>
+                <option value="2" ${(!isNew && item.day === 2) ? "selected" : ""}>Day 2</option>
+              </select>
+            </label>
+            <label class="block"><span class="text-xs text-stone-500">时间</span>
+              <input id="act-time" type="text" value="${isNew ? "10:30" : escapeHtml(item.time)}" class="w-full mt-1 px-3 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            </label>
+          </div>
+          <label class="block"><span class="text-xs text-stone-500">活动名称</span>
+            <input id="act-title" type="text" value="${isNew ? "" : escapeHtml(item.title)}" placeholder="如：湖滨步行道集合" required class="w-full mt-1 px-3 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+          </label>
+          <label class="block"><span class="text-xs text-stone-500">备注 / 集合地点</span>
+            <input id="act-note" type="text" value="${isNew ? "" : escapeHtml(item.note)}" placeholder="填写集合地点或预订号" class="w-full mt-1 px-3 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+          </label>
+          <div class="flex items-center justify-between pt-2">
+            ${!isNew ? `<button type="button" id="del-act-btn" class="text-xs text-rose-600 hover:underline">删除该活动</button>` : `<span></span>`}
+            <button type="submit" class="px-5 py-2 rounded-full bg-[#181715] text-white text-xs font-semibold">保存并同步</button>
+          </div>
+        </form>
+      `);
+      document.getElementById("close-act-btn").addEventListener("click", closeModal);
+      const delBtn = document.getElementById("del-act-btn");
+      if (delBtn) {
+        delBtn.addEventListener("click", () => {
+          trip.items = trip.items.filter(x => x.id !== item.id);
+          saveState();
+          closeModal();
+          renderAppShell();
+          showToast("日程已删除");
+        });
+      }
+      document.getElementById("act-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const day = Number(document.getElementById("act-day").value);
+        const time = document.getElementById("act-time").value.trim() || "10:00";
+        const title = document.getElementById("act-title").value.trim();
+        const note = document.getElementById("act-note").value.trim();
+        if (!title) return;
+        if (isNew) {
+          trip.items.push({ id: "a_" + Date.now(), day, dateLabel: day === 1 ? "Day 1" : "Day 2", time, type: "安排", title, note: note || "自定义安排", hidden: false });
+        } else {
+          item.day = day;
+          item.time = time;
+          item.title = title;
+          item.note = note;
+        }
+        saveState();
+        closeModal();
+        renderAppShell();
+        showToast("时间线已即时更新");
+      });
+    }
+
+    // ---- EXPORT .TXT & .ICS ----
+    function downloadBlob(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportTripTxt(trip) {
+      const lines = [
+        `Mooncellic 行程单 · ${trip.title}`,
+        `路线：${trip.subtitle}`,
+        `日期：${trip.dates}`,
+        `同行：${trip.members.join("、")}`,
+        "",
+        ...trip.items.filter(i => !i.hidden).map(i => `[Day ${i.day} ${i.time}] (${i.type}) ${i.title} — ${i.note}`)
+      ];
+      downloadBlob(`${trip.id}_itinerary.txt`, lines.join("\n"), "text/plain;charset=utf-8");
+      showToast("已导出行程单 (.txt)");
+    }
+
+    function exportTripIcs(trip) {
+      const events = trip.items.filter(i => !i.hidden).map((i, idx) => [
+        "BEGIN:VEVENT",
+        `UID:${trip.id}-${idx}@mooncellic.com`,
+        `DTSTART;VALUE=DATE:202703${12 + i.day}`,
+        `SUMMARY:${i.time} ${i.title}`,
+        `DESCRIPTION:${i.note}`,
+        "END:VEVENT"
+      ].join("\r\n"));
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mooncellic//Travel//CN", ...events, "END:VCALENDAR"].join("\r\n");
+      downloadBlob(`${trip.id}_calendar.ics`, ics, "text/calendar;charset=utf-8");
+      showToast("已导出日历文件 (.ics)");
+    }
+
+    // ---- APP TAB: AI CONNECTOR ----
+    function renderAiTab(main) {
+      const url = state.loggedIn ? "https://mcp.mooncellic.com/u/mc_live_9f2a8c" : MCP_URL;
+      main.innerHTML = `
+        <div class="mb-6">
+          <div class="text-xs font-mono text-[#A94F32]">MCP CONNECTOR</div>
+          <h1 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-1">连接你的 AI</h1>
+          <p class="text-sm text-stone-600 mt-1">复制你的专属地址或各平台推荐话术，让 AI 直接查价并写入你的 Mooncellic 行程。</p>
+        </div>
+
+        <div class="bg-[#181715] text-white rounded-3xl p-5 sm:p-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-xs font-mono text-[#FEF08A]">${state.loggedIn ? "个人专属同步 MCP 地址" : "免登录通用 MCP 地址"}</div>
+            <div class="font-mono text-sm sm:text-base mt-1 truncate">${url}</div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" id="ai-tab-copy-url" class="px-4 py-2 rounded-full bg-white text-[#181715] text-xs font-semibold hover:bg-[#FEF08A]">复制地址</button>
+            <button type="button" data-nav-view="wizard" class="px-4 py-2 rounded-full bg-white/10 text-white text-xs font-medium hover:bg-white/20">五步向导</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${AI_MODES.map((m, idx) => `
+            <div class="bg-white border border-[#E2DDD2] rounded-2xl p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full ${m.color}"></span>
+                    <span class="font-semibold text-[#181715]">${m.name}</span>
+                  </div>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F3F0E8] text-stone-600 font-medium">${m.mode}</span>
+                </div>
+                <div class="mt-3 p-3 rounded-xl bg-[#FAF9F5] border border-stone-200 font-mono text-xs text-stone-600 break-all">${escapeHtml(m.prompt)}</div>
+              </div>
+              <button type="button" data-copy-ai-mode="${idx}" class="self-start text-xs font-semibold text-[#A94F32] hover:underline">一键复制连接话术 →</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("ai-tab-copy-url").addEventListener("click", () => copyText(url, "MCP 地址已复制"));
+      main.querySelectorAll("[data-copy-ai-mode]").forEach(btn => {
+        btn.addEventListener("click", () => copyText(AI_MODES[Number(btn.dataset.copyAiMode)].prompt, "连接话术已复制"));
+      });
+    }
+
+    // ---- APP TAB: PASSPORT & VISA (Skeuomorphic Open Book) ----
+    function renderPassportTab(main) {
+      const passportMeta = {
+        CN: { name: "中华人民共和国护照", en: "PASSPORT · P.R. CHINA", cover: "passport-cover-cn", baseVisaFree: 85 },
+        US: { name: "United States Passport", en: "PASSPORT · USA", cover: "passport-cover-us", baseVisaFree: 186 },
+        JP: { name: "日本国旅券", en: "PASSPORT · JAPAN", cover: "passport-cover-jp", baseVisaFree: 193 }
+      }[state.passportCountry];
+      const bonusVisaFree = state.visas.length * 14;
+      const totalVisaFree = Math.min(200, passportMeta.baseVisaFree + bonusVisaFree);
+
+      main.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-mono text-[#A94F32]">PASSPORT & VISAS</div>
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-1">护照与签证</h1>
+            <p class="text-sm text-stone-600 mt-1">AI 规划出境行程时自动校验免签资格，并在签证到期前 90 天发出提醒。</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="passport-select" class="px-3.5 py-2 rounded-full bg-white border border-[#D6D1C7] text-xs font-medium">
+              <option value="CN" ${state.passportCountry === "CN" ? "selected" : ""}>🇨🇳 中国护照</option>
+              <option value="US" ${state.passportCountry === "US" ? "selected" : ""}>🇺🇸 美国护照</option>
+              <option value="JP" ${state.passportCountry === "JP" ? "selected" : ""}>🇯🇵 日本护照</option>
+            </select>
+            <button type="button" id="add-visa-btn" class="px-4 py-2 rounded-full bg-[#181715] text-white text-xs font-medium">+ 记录签证</button>
+          </div>
+        </div>
+
+        <!-- Open Physical Passport Spread -->
+        <div class="passport-spread rounded-3xl p-5 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+          <!-- Left Page: Passport Cover & Visa-Free Counter -->
+          <div class="flex flex-col justify-between gap-5">
+            <div class="${passportMeta.cover} text-amber-100 rounded-2xl p-6 shadow-lg flex flex-col justify-between min-h-[210px] border border-amber-200/20">
+              <div class="flex items-center justify-between text-[11px] font-mono tracking-widest opacity-80">
+                <span>${passportMeta.en}</span>
+                <span>E-PASSPORT</span>
+              </div>
+              <div class="my-4">
+                <div class="font-serif-display text-xl font-semibold tracking-wide">${passportMeta.name}</div>
+                <div class="text-xs opacity-75 mt-1">持照人：${escapeHtml(state.userName)}</div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono opacity-75 border-t border-white/15 pt-3">
+                <span>已关联 AI 免签校验</span>
+                <span>VALID</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-4 rounded-2xl bg-white/90 border border-[#E2DDD2]">
+                <div class="text-xs text-stone-500">当前可免签 / 落地签</div>
+                <div class="text-2xl font-bold font-mono text-emerald-700 mt-1">${totalVisaFree} <span class="text-xs font-normal text-stone-500">个目的地</span></div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/90 border border-[#E2DDD2]">
+                <div class="text-xs text-stone-500">有效长期签证</div>
+                <div class="text-2xl font-bold font-mono text-[#181715] mt-1">${state.visas.length} <span class="text-xs font-normal text-stone-500">张</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Page: Visa Stamps List -->
+          <div class="space-y-3">
+            <div class="text-xs font-mono uppercase tracking-widest text-stone-400">VISA ENDORSEMENTS · 签证页</div>
+            ${state.visas.map(v => `
+              <div class="p-4 rounded-2xl bg-white/90 border ${v.status === "即将到期" ? "border-amber-400 bg-amber-50/40" : "border-[#E2DDD2]"} flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-semibold text-sm text-[#181715]">${escapeHtml(v.region)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full font-medium ${v.status === "即将到期" ? "bg-amber-200 text-amber-900" : "bg-emerald-100 text-emerald-800"}">${v.status}</span>
+                  </div>
+                  <div class="text-xs font-mono text-stone-500 mt-1">有效期至：${escapeHtml(v.expiry)}</div>
+                  <div class="text-xs text-stone-500 mt-0.5">${escapeHtml(v.note)}</div>
+                </div>
+                <button type="button" data-del-visa="${v.id}" class="text-xs text-stone-400 hover:text-rose-600">移除</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("passport-select").addEventListener("change", e => {
+        state.passportCountry = e.target.value;
+        saveState();
+        renderPassportTab(main);
+      });
+      document.getElementById("add-visa-btn").addEventListener("click", () => {
+        openModal(`
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-lg">添加长期签证</h3>
+            <button type="button" id="close-v-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form id="visa-form" class="space-y-3 text-sm">
+            <input id="v-region" type="text" placeholder="如：加拿大十年多次 / 澳洲三年签" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <input id="v-expiry" type="date" value="2031-06-30" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <input id="v-note" type="text" placeholder="备注（如：单次停留 180 天）" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <button type="submit" class="w-full py-2.5 rounded-full bg-[#181715] text-white font-semibold text-xs">写入护照本</button>
+          </form>
+        `);
+        document.getElementById("close-v-btn").addEventListener("click", closeModal);
+        document.getElementById("visa-form").addEventListener("submit", e => {
+          e.preventDefault();
+          state.visas.push({
+            id: "v_" + Date.now(),
+            region: document.getElementById("v-region").value.trim(),
+            expiry: document.getElementById("v-expiry").value,
+            status: "有效",
+            note: document.getElementById("v-note").value.trim() || "AI 已纳入免签/转机计算"
+          });
+          saveState();
+          closeModal();
+          renderPassportTab(main);
+          showToast("签证已写入护照本");
+        });
+      });
+      main.querySelectorAll("[data-del-visa]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.visas = state.visas.filter(v => v.id !== btn.dataset.delVisa);
+          saveState();
+          renderPassportTab(main);
+        });
+      });
+    }
+
+    // ---- APP TAB: POINTS & MEMBERSHIP (AI 卡包) ----
+    function renderPointsTab(main) {
+      main.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-mono text-[#A94F32]">AI CARD WALLET · 联动 AI 卡包</div>
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-1">积分与会员</h1>
+            <p class="text-sm text-stone-600 mt-1">记录酒店会籍、航司会员、信用卡积分与免房券。Mooncellic 比机票与酒店时会自动调用并计算最优转分方案。</p>
+          </div>
+          <button type="button" id="add-card-btn" class="px-4 py-2 rounded-full bg-[#181715] text-white text-xs font-medium shrink-0">+ 添加卡包权益</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${state.cards.map(c => `
+            <div class="bg-white border border-[#E2DDD2] rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-2xs">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#F3F0E8] text-stone-600">${escapeHtml(c.category)}</span>
+                  <span class="text-xs font-semibold text-emerald-700">${escapeHtml(c.estValue)}</span>
+                </div>
+                <div class="font-semibold text-base text-[#181715] mt-2.5">${escapeHtml(c.name)}</div>
+                <div class="text-xl font-bold font-mono text-[#A94F32] mt-1">${escapeHtml(c.balance)}</div>
+              </div>
+              <div class="pt-3 border-t border-stone-100 text-xs text-stone-500 flex items-center justify-between">
+                <span>${escapeHtml(c.perk)}</span>
+                <span class="text-emerald-600 font-medium">● AI 比价已挂载</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("add-card-btn").addEventListener("click", () => {
+        openModal(`
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-lg">添加积分 / 会籍到 AI 卡包</h3>
+            <button type="button" id="close-c-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form id="card-form" class="space-y-3 text-sm">
+            <input id="c-name" type="text" placeholder="名称（如：万豪旅享家白金 / 国泰亚万）" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <input id="c-bal" type="text" placeholder="积分或房券余额（如：55,000 pts）" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <input id="c-perk" type="text" placeholder="核心权益（如：行政酒廊 + 免费早餐）" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <button type="submit" class="w-full py-2.5 rounded-full bg-[#181715] text-white font-semibold text-xs">保存到 AI 卡包</button>
+          </form>
+        `);
+        document.getElementById("close-c-btn").addEventListener("click", closeModal);
+        document.getElementById("card-form").addEventListener("submit", e => {
+          e.preventDefault();
+          state.cards.push({
+            id: "c_" + Date.now(),
+            category: "自定义权益",
+            name: document.getElementById("c-name").value.trim(),
+            balance: document.getElementById("c-bal").value.trim(),
+            perk: document.getElementById("c-perk").value.trim() || "已加入比价计算",
+            estValue: "权益生效中"
+          });
+          saveState();
+          closeModal();
+          renderPointsTab(main);
+          showToast("已添加到 AI 卡包");
+        });
+      });
+    }
+
+    // ---- APP TAB: FOOTPRINTS (去过的地方) ----
+    function renderFootprintsTab(main) {
+      const countries = new Set(state.footprints.map(f => f.country)).size;
+      main.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-mono text-[#A94F32]">ARCHIVE THE WORLD · 旅行足迹</div>
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-1">去过的地方</h1>
+            <p class="text-sm text-stone-600 mt-1">每次行程结束后自动沉淀足迹，一键生成可分享的旅行档案。</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" id="add-fp-btn" class="px-4 py-2 rounded-full bg-white border border-[#D6D1C7] text-xs font-medium">+ 点亮城市</button>
+            <button type="button" id="share-fp-btn" class="px-4 py-2 rounded-full bg-[#181715] text-white text-xs font-medium">一键分享足迹</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4">
+            <div class="text-xs text-stone-500">点亮国家 / 地区</div>
+            <div class="text-3xl font-bold font-mono text-[#181715] mt-1">${countries}</div>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4">
+            <div class="text-xs text-stone-500">归档城市</div>
+            <div class="text-3xl font-bold font-mono text-[#A94F32] mt-1">${state.footprints.length}</div>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4 col-span-2 sm:col-span-1">
+            <div class="text-xs text-stone-500">旅行者称号</div>
+            <div class="text-lg font-serif-display font-semibold text-[#181715] mt-2">${escapeHtml(state.userName)}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          ${state.footprints.map(f => `
+            <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4 flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-[#181715]">${escapeHtml(f.city)}</div>
+                <div class="text-xs text-stone-500 mt-0.5">${escapeHtml(f.country)} · ${escapeHtml(f.tag)}</div>
+              </div>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-[#F3F0E8] text-stone-600">${escapeHtml(f.year)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("add-fp-btn").addEventListener("click", () => {
+        openModal(`
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-lg">点亮新城市</h3>
+            <button type="button" id="close-fp-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <form id="fp-form" class="space-y-3 text-sm">
+            <input id="fp-city" type="text" placeholder="城市（如：京都 / 成都）" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <input id="fp-country" type="text" placeholder="国家（如：日本 / 中国）" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <input id="fp-tag" type="text" placeholder="旅行记忆标签（如：赏枫）" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+            <button type="submit" class="w-full py-2.5 rounded-full bg-[#181715] text-white font-semibold text-xs">加入足迹</button>
+          </form>
+        `);
+        document.getElementById("close-fp-btn").addEventListener("click", closeModal);
+        document.getElementById("fp-form").addEventListener("submit", e => {
+          e.preventDefault();
+          state.footprints.unshift({
+            city: document.getElementById("fp-city").value.trim(),
+            country: document.getElementById("fp-country").value.trim(),
+            year: "2026",
+            tag: document.getElementById("fp-tag").value.trim() || "新足迹"
+          });
+          saveState();
+          closeModal();
+          renderFootprintsTab(main);
+          showToast("新城市足迹已点亮");
+        });
+      });
+      document.getElementById("share-fp-btn").addEventListener("click", () => {
+        const text = `我在 Mooncellic 已点亮 ${countries} 个国家、${state.footprints.length} 座城市：${state.footprints.map(f => f.city).join("、")}。`;
+        copyText(text, "足迹分享文案已复制");
+      });
+    }
+
+    // ---- APP TAB: MEMBERSHIP PLANS & CAI6001 OPERATING BUDGET ----
+    function renderBusinessTab(main) {
+      const plans = [
+        { name: "轻行", price: "¥19", desc: "个人行程管理、实时比价与预算跟踪", per: "/月" },
+        { name: "同行", price: "¥49", desc: "最多 6 人同行、协商确认、AA 分账与节奏定制", per: "/月" },
+        { name: "定制", price: "¥99", desc: "最多 12 人、不均等房费分摊及专属 Agent 配置", per: "/月" }
+      ];
+      main.innerHTML = `
+        <div class="mb-6">
+          <div class="text-xs font-mono text-[#A94F32]">CAI6001 VENTURE · 商业模式与财务测算</div>
+          <h1 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-1">会员方案与启动经营预算</h1>
+          <p class="text-sm text-stone-600 mt-1">完整保留 Mooncellic 中国大陆启动财务模型（DEC 2026 — NOV 2027），路演时可直接向投资人/评委展示。</p>
+        </div>
+
+        <!-- Subscription Plan Switcher -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          ${plans.map(p => {
+            const on = state.plan === p.name;
+            return `
+              <div class="p-5 rounded-3xl border transition flex flex-col justify-between ${on ? "bg-white border-[#D67554] ring-2 ring-[#D67554]/20" : "bg-white border-[#E2DDD2]"}">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-base text-[#181715]">${p.name}</span>
+                    ${on ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-[#D67554] text-white">当前方案</span>` : ""}
+                  </div>
+                  <div class="font-serif-display text-3xl font-semibold mt-3 text-[#181715]">${p.price}<span class="text-xs font-sans text-stone-500">${p.per}</span></div>
+                  <p class="text-xs text-stone-600 mt-2 leading-relaxed">${p.desc}</p>
+                </div>
+                <button type="button" data-pick-plan="${p.name}" class="mt-5 w-full py-2 rounded-full text-xs font-semibold transition ${on ? "bg-[#181715] text-white" : "bg-[#F3F0E8] text-[#181715] hover:bg-stone-200"}">${on ? "已启用（本地演示）" : "切换体验"}</button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- Financial KPIs from CN_Start.html -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4">
+            <div class="text-xs text-stone-500">基准首年订阅收入</div>
+            <div class="text-xl font-bold font-mono text-[#181715] mt-1">¥493,286</div>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4">
+            <div class="text-xs text-stone-500">总经营成本</div>
+            <div class="text-xl font-bold font-mono text-[#181715] mt-1">¥848,278</div>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4">
+            <div class="text-xs text-stone-500">启动资金需求（含15%备用金）</div>
+            <div class="text-xl font-bold font-mono text-[#A94F32] mt-1">¥453,948</div>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4">
+            <div class="text-xs text-stone-500">目标 ROI（需 33,623 订阅）</div>
+            <div class="text-xl font-bold font-mono text-emerald-700 mt-1">135.0%</div>
+          </div>
+        </div>
+
+        <!-- ROI Sensitivity Table -->
+        <div class="bg-white border border-[#E2DDD2] rounded-2xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-[#F3F0E8] border-b border-[#E2DDD2] text-xs font-semibold text-[#181715]">
+            目标销量下的 ROI 敏感性分析（基准情景 ROI 为 -41.8%，按税前经营口径估算）
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-stone-500 border-b border-[#E2DDD2]">
+                <tr><th class="px-5 py-3">压力测试情景</th><th class="px-5 py-3 text-right">税前经营成本回报率</th></tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100 text-xs sm:text-sm">
+                <tr><td class="px-5 py-3">当前模型假设</td><td class="px-5 py-3 text-right font-mono font-semibold text-emerald-700">135.0%</td></tr>
+                <tr><td class="px-5 py-3">获客单价增加 50%</td><td class="px-5 py-3 text-right font-mono">105.5%</td></tr>
+                <tr><td class="px-5 py-3">月流失由 9% 升至 13%</td><td class="px-5 py-3 text-right font-mono">120.0%</td></tr>
+                <tr><td class="px-5 py-3">两项同时发生</td><td class="px-5 py-3 text-right font-mono text-amber-700">91.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll("[data-pick-plan]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.plan = btn.dataset.pickPlan;
+          saveState();
+          renderBusinessTab(main);
+          showToast(`已切换至「${state.plan}」功能方案（本地演示无扣款）`);
+        });
+      });
+    }
+
+    // ---- APP TAB: CHANGELOG v1.33.0 ----
+    function renderChangelogTab(main) {
+      main.innerHTML = `
+        <div class="mb-6">
+          <div class="text-xs font-mono text-[#A94F32]">CHANGELOG · 产品迭代记录</div>
+          <h1 class="font-serif-display text-2xl sm:text-3xl font-semibold mt-1">更新记录 · v1.33.0</h1>
+          <p class="text-sm text-stone-600 mt-1">持续演进的同行协作与 AI 通知能力。</p>
+        </div>
+
+        <!-- Notification Toggles -->
+        <div class="bg-white border border-[#E2DDD2] rounded-2xl p-5 mb-6 space-y-3">
+          <div class="text-xs font-semibold text-[#181715]">同行变更推送设置</div>
+          <label class="flex items-center justify-between text-sm cursor-pointer">
+            <span>同伴修改行程时推送 <strong>微信服务通知</strong></span>
+            <input type="checkbox" id="toggle-wechat-n" ${state.wechatNotify ? "checked" : ""} class="w-4 h-4 accent-[#181715]" />
+          </label>
+          <label class="flex items-center justify-between text-sm cursor-pointer">
+            <span>极客模式：推送 <strong>Bark iOS 通知</strong></span>
+            <input type="checkbox" id="toggle-bark-n" ${state.barkNotify ? "checked" : ""} class="w-4 h-4 accent-[#181715]" />
+          </label>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#181715] text-white font-mono text-xs">v1.33.0</span>
+              <span class="text-xs text-stone-400">2026-12-01</span>
+            </div>
+            <ul class="text-sm text-stone-700 space-y-1.5 list-disc pl-5">
+              <li>新增<strong>同行小组变更记录</strong>，同伴调整时间或集合地点一目了然。</li>
+              <li>支持<strong>Bark / 微信服务通知</strong>实时提醒行程变更。</li>
+              <li>行程卡片新增<strong>「我不看」</strong>开关，可隐藏不参与的日程且不计入倒计时与提醒。</li>
+            </ul>
+          </div>
+          <div class="bg-white border border-[#E2DDD2] rounded-2xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700 font-mono text-xs">v1.32.0</span>
+              <span class="text-xs text-stone-400">2026-11-18</span>
+            </div>
+            <ul class="text-sm text-stone-700 space-y-1.5 list-disc pl-5">
+              <li>正式打通<strong>AI 卡包</strong>，酒店比价同步展示现金价与五大集团积分兑换价。</li>
+              <li>上线<strong>护照与签证</strong>拟物化实体本，自动计算免签目的地与 90 天到期预警。</li>
+            </ul>
+          </div>
+        </div>
+      `;
+      document.getElementById("toggle-wechat-n").addEventListener("change", e => {
+        state.wechatNotify = e.target.checked;
+        saveState();
+        showToast(state.wechatNotify ? "已开启微信服务通知" : "已关闭微信服务通知");
+      });
+      document.getElementById("toggle-bark-n").addEventListener("change", e => {
+        state.barkNotify = e.target.checked;
+        saveState();
+        showToast(state.barkNotify ? "已开启 Bark 推送" : "已关闭 Bark 推送");
+      });
+    }
+
+    // ===================== MODALS: WECHAT QR / NEW TRIP / LEGAL =====================
+    function openWechatQrModal() {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-lg text-[#181715]">微信扫码 · 在手机上随身看</h3>
+          <button type="button" id="close-qr-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="text-center py-4 space-y-4">
+          <div class="w-44 h-44 mx-auto rounded-2xl bg-white border-2 border-[#181715] p-3 grid grid-cols-5 grid-rows-5 gap-1.5 shadow-sm">
+            ${Array.from({ length: 25 }).map((_, i) => `<div class="rounded-xs ${[0,1,2,4,5,7,10,12,14,16,18,20,21,22,24].includes(i) ? "bg-[#181715]" : "bg-stone-200"}"></div>`).join("")}
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">打开微信扫一扫，即可同步「${escapeHtml(state.trips[state.activeTripId]?.title || "当前行程")}」到 Mooncellic 微信小程序，并绑定个人专属 MCP 同步地址。</p>
+          <button type="button" id="sim-wechat-login" class="w-full py-2.5 rounded-full bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition">
+            ${state.loggedIn ? "✓ 已绑定微信账号（点击切换访客）" : "模拟扫码成功并同步云端"}
+          </button>
+        </div>
+      `);
+      document.getElementById("close-qr-btn").addEventListener("click", closeModal);
+      document.getElementById("sim-wechat-login").addEventListener("click", () => {
+        state.loggedIn = !state.loggedIn;
+        state.onboarding.login = state.loggedIn;
+        saveState();
+        closeModal();
+        if (state.currentView === "app") renderAppShell();
+        showToast(state.loggedIn ? "微信扫码同步成功，已开启跨端云同步" : "已切回本地访客模式");
+      });
+    }
+
+    function openNewTripModal(isImport) {
+      openModal(`
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-semibold text-lg text-[#181715]">${isImport ? "导入行程文本" : "新建行程"}</h3>
+          <button type="button" id="close-nt-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="nt-form" class="space-y-3 text-sm">
+          <input id="nt-title" type="text" placeholder="行程名称（如：大阪 4 日美食行）" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+          <input id="nt-route" type="text" placeholder="出发地 → 目的地（如：上海浦东 → 大阪关西）" required class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]" />
+          ${isImport ? `<textarea id="nt-raw" rows="3" placeholder="粘贴你的机票短信、攻略或 AI 对话，Mooncellic 会自动拆成时间线..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D6D1C7]"></textarea>` : ""}
+          <button type="submit" class="w-full py-2.5 rounded-full bg-[#181715] text-white text-xs font-semibold">创建并打开工作台</button>
+        </form>
+      `);
+      document.getElementById("close-nt-btn").addEventListener("click", closeModal);
+      document.getElementById("nt-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const id = "trip_" + Date.now();
+        const title = document.getElementById("nt-title").value.trim();
+        const route = document.getElementById("nt-route").value.trim();
+        state.trips[id] = {
+          id,
+          title,
+          subtitle: route,
+          dates: "2027年待定 · 当地时间",
+          daysCount: 2,
+          currency: "CNY",
+          nextStop: { dest: route.split("→").pop().trim() || title, code: "待绑定航班 / 车次", from: route, countdownDays: 14 },
+          members: ["我", "同行伙伴"],
+          extraHotelByMe: 0,
+          hotelTotal: 800,
+          transitPerPerson: 300,
+          foodPerPerson: 200,
+          memberConfirmed: { "我": true, "同行伙伴": false },
+          paymentReceipt: null,
+          packing: [{ id: "np1", text: "证件与充电器", done: false }],
+          expenses: [],
+          items: [
+            { id: "ni1", day: 1, dateLabel: "Day 1", time: "09:00", type: "出发", title: route, note: isImport ? "已从文本自动解析导入" : "点击编辑或直接用上方 AI 命令行补充日程", hidden: false }
+          ]
+        };
+        state.activeTripId = id;
+        state.appTab = "trip";
+        saveState();
+        closeModal();
+        renderAppShell();
+        showToast(`已创建行程「${title}」`);
+      });
+    }
+
+    function openLegalModal(title, body) {
+      openModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold text-lg text-[#181715]">${title}</h3>
+          <button type="button" id="close-lg-btn" class="p-1.5 rounded-full hover:bg-stone-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <p class="text-sm text-stone-600 leading-relaxed">${body}</p>
+      `);
+      document.getElementById("close-lg-btn").addEventListener("click", closeModal);
+    }
+
+    // ===================== GLOBAL EVENT BINDING =====================
+    function initEvents() {
+      // Top Nav
+      document.getElementById("nav-brand-btn").addEventListener("click", () => setView("home"));
+      document.getElementById("nav-wizard-btn").addEventListener("click", () => setView("wizard"));
+      document.getElementById("nav-open-app-btn").addEventListener("click", () => setView("app"));
+      document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+        document.getElementById("mobile-nav-drawer").classList.toggle("hidden");
+      });
+
+      document.querySelectorAll("[data-nav-view]").forEach(btn => {
+        btn.addEventListener("click", () => setView(btn.dataset.navView));
+      });
+      document.querySelectorAll("[data-guide-anchor]").forEach(btn => {
+        btn.addEventListener("click", () => setView("guide", btn.dataset.guideAnchor));
+      });
+      document.querySelectorAll("[data-action='open-app']").forEach(btn => {
+        btn.addEventListener("click", () => setView("app"));
+      });
+      document.querySelectorAll("[data-open-trip]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTripId = btn.dataset.openTrip;
+          state.appTab = "trip";
+          saveState();
+          setView("app");
+        });
+      });
+
+      // Home Scrollytelling controls
+      document.getElementById("story-prev-btn").addEventListener("click", () => {
+        state.storyIndex = (state.storyIndex - 1 + STORY_STEPS.length) % STORY_STEPS.length;
+        renderStoryStage();
+      });
+      document.getElementById("story-next-btn").addEventListener("click", () => {
+        state.storyIndex = (state.storyIndex + 1) % STORY_STEPS.length;
+        renderStoryStage();
+      });
+
+      // Guide: Demo AI sync toggle
+      document.getElementById("demo-sync-btn").addEventListener("click", () => {
+        demoSynced = !demoSynced;
+        const badge = document.getElementById("demo-sync-badge");
+        const slot1 = document.getElementById("demo-sync-slot1");
+        const slot2 = document.getElementById("demo-sync-slot2");
+        if (demoSynced) {
+          badge.classList.remove("hidden");
+          slot1.classList.add("border-emerald-400", "bg-emerald-50/40");
+          slot2.classList.add("border-emerald-400", "bg-emerald-50/40");
+          document.getElementById("demo-sync-title1").textContent = "日本环球影城 USJ（任天堂园区）";
+          document.getElementById("demo-sync-tag1").textContent = "已更新";
+          document.getElementById("demo-sync-tag1").className = "text-xs font-semibold text-emerald-700";
+          document.getElementById("demo-sync-title2").textContent = "道顿堀晚餐 & 心斋桥夜景";
+          document.getElementById("demo-sync-tag2").textContent = "已更新";
+          document.getElementById("demo-sync-tag2").className = "text-xs font-semibold text-emerald-700";
+          document.getElementById("demo-sync-btn-label").textContent = "恢复原计划对比";
+          showToast("AI 已实时同步第 2 天行程");
+        } else {
+          badge.classList.add("hidden");
+          slot1.classList.remove("border-emerald-400", "bg-emerald-50/40");
+          slot2.classList.remove("border-emerald-400", "bg-emerald-50/40");
+          document.getElementById("demo-sync-title1").textContent = "梅田蓝天大厦 & 逛街";
+          document.getElementById("demo-sync-tag1").textContent = "原计划";
+          document.getElementById("demo-sync-tag1").className = "text-xs text-stone-400";
+          document.getElementById("demo-sync-title2").textContent = "心斋桥拉面";
+          document.getElementById("demo-sync-tag2").textContent = "原计划";
+          document.getElementById("demo-sync-tag2").className = "text-xs text-stone-400";
+          document.getElementById("demo-sync-btn-label").textContent = "点击演示 AI 实时同步";
+        }
+      });
+
+      // Guide: AI badges → jump to Wizard with client preselected
+      document.querySelectorAll("[data-ai-client]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.wizardClient = btn.dataset.aiClient;
+          state.wizardStep = 2;
+          setView("wizard");
+        });
+      });
+
+      // Guide: Copy install prompt & Bottom MCP copy
+      document.getElementById("copy-install-prompt-btn").addEventListener("click", () => copyText(INSTALL_PROMPT, "AI 一键接入指令已复制"));
+      document.getElementById("bottom-copy-mcp-btn").addEventListener("click", () => copyText(MCP_URL, "MCP 连接地址已复制"));
+
+      // Guide: #apps phone switcher & WeChat QR
+      document.querySelectorAll(".phone-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          phoneTripKey = btn.dataset.phoneTrip;
+          renderPhonePreview();
+        });
+      });
+      document.getElementById("open-wechat-qr-btn").addEventListener("click", openWechatQrModal);
+
+      // Footer buttons
+      document.getElementById("footer-privacy-btn").addEventListener("click", () => openLegalModal("隐私政策", "Mooncellic 仅在用户主动授权同步时加密存储行程、护照有效期与积分偏好；本地体验模式下所有数据仅保留在当前浏览器，不上传第三方。"));
+      document.getElementById("footer-terms-btn").addEventListener("click", () => openLegalModal("用户协议", "Mooncellic 提供 AI 旅行规划、实时比价信息聚合与同行分账工具服务。机票及酒店实际履约由合作航司与供应商提供，最终价格以预订平台结算页为准。"));
+      document.getElementById("footer-changelog-btn").addEventListener("click", () => { state.appTab = "changelog"; setView("app"); });
+      document.getElementById("footer-budget-btn").addEventListener("click", () => { state.appTab = "business"; setView("app"); });
+
+      // Wizard Nav
+      document.getElementById("wiz-prev-btn").addEventListener("click", () => {
+        if (state.wizardStep > 1) { state.wizardStep--; renderWizard(); }
+      });
+      document.getElementById("wiz-next-btn").addEventListener("click", () => {
+        if (state.wizardStep < 5) { state.wizardStep++; renderWizard(); }
+        else setView("app");
+      });
+
+      // App Sidebar Nav
+      document.querySelectorAll(".app-nav-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.appTab = btn.dataset.appTab;
+          saveState();
+          renderAppShell();
+        });
+      });
+      document.getElementById("btn-new-trip").addEventListener("click", () => openNewTripModal(false));
+      document.getElementById("btn-import-trip").addEventListener("click", () => openNewTripModal(true));
+      document.getElementById("sidebar-profile-btn").addEventListener("click", openWechatQrModal);
+
+      // Modal Overlay click-outside close
+      document.getElementById("modal-overlay").addEventListener("click", e => {
+        if (e.target.id === "modal-overlay") closeModal();
+      });
+    }
+
+    // ===================== BOOTSTRAP =====================
+    renderFaq();
+    renderPhonePreview();
+    initEvents();
+    setView(state.currentView || "guide");
+  </script>
+</body>
+</html>
