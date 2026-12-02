@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #FAF9F5;
+  --paper-alt: #F4F1EA;
+  --surface: #FFFFFF;
+  --ink: #141413;
+  --muted: #6E6A63;
+  --line: #E8E5DE;
+  --clay: #CC785C;
+  --clay-dark: #B26045;
+  --clay-soft: #FDF4F0;
+}
+
+html {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+.font-serif-display {
+  font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.028em;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.highlight-mark {
+  color: var(--clay);
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: rgba(204, 120, 92, 0.35);
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
