@@ -4,8 +4,13 @@ export type PlanTier = "免费版" | "轻行" | "同行" | "定制";
 export type ViewName = "home" | "guide" | "wizard" | "app" | "investors";
 export type AppTab = "trip" | "ai" | "points" | "passport" | "footprints" | "billing" | "changelog";
 export type PayChannel = "wechat" | "alipay" | "unionpay" | "card";
+export const INVESTOR_TAB_IDS = ["problem", "business", "features", "milestones", "insights"] as const;
+export type InvestorTab = (typeof INVESTOR_TAB_IDS)[number];
+export type AuthMode = "login" | "register";
+export interface AuthUser { id: string; name: string; email: string | null; providers: string[]; avatar?: string | null; demo?: boolean; }
 export type ActiveModal =
   | null
+  | { type: "auth"; mode: AuthMode }
   | { type: "wallet" }
   | { type: "autopay"; channel: "wechat" | "alipay" }
   | { type: "addcard" }
@@ -62,6 +67,9 @@ const INITIAL_TRIPS: Record<string, TripRecord> = {
 interface StoreState {
   locale: "zh" | "en";
   view: ViewName;
+  investorTab: InvestorTab;
+  user: AuthUser | null;
+  authToken: string | null;
   appTab: AppTab;
   activeTripId: string;
   plan: PlanTier;
@@ -78,6 +86,10 @@ interface StoreState {
   dotMessage: string;
   setLocale: (l: "zh" | "en") => void;
   setView: (v: ViewName, anchorId?: string) => void;
+  setInvestorTab: (t: InvestorTab) => void;
+  setSession: (user: AuthUser, token: string | null) => void;
+  logout: () => void;
+  openAuth: (mode?: AuthMode) => void;
   openTrip: (tripId: string) => void;
   setAppTab: (t: AppTab) => void;
   setPlan: (p: PlanTier) => void;
@@ -100,9 +112,37 @@ interface StoreState {
 
 export const isProPlan = (p: PlanTier) => p === "同行" || p === "定制";
 
+const SESSION_KEY = "mooncellic:session";
+
+function readInitialRoute(): { view: ViewName; investorTab: InvestorTab } {
+  if (typeof window === "undefined") return { view: "home", investorTab: "problem" };
+  const m = window.location.hash.match(/^#\/investors(?:\/([a-z]+))?/);
+  if (!m) return { view: "home", investorTab: "problem" };
+  const tab = (INVESTOR_TAB_IDS as readonly string[]).includes(m[1] ?? "") ? (m[1] as InvestorTab) : "problem";
+  return { view: "investors", investorTab: tab };
+}
+
+function readStoredSession(): { user: AuthUser | null; authToken: string | null } {
+  try {
+    const raw = typeof window !== "undefined" ? window.localStorage.getItem(SESSION_KEY) : null;
+    if (!raw) return { user: null, authToken: null };
+    const parsed = JSON.parse(raw) as { user?: AuthUser; token?: string | null };
+    if (!parsed.user || typeof parsed.user.id !== "string") return { user: null, authToken: null };
+    return { user: parsed.user, authToken: parsed.token ?? null };
+  } catch {
+    return { user: null, authToken: null };
+  }
+}
+
+const initialRoute = readInitialRoute();
+const initialSession = readStoredSession();
+
 export const useMooncellicStore = create<StoreState>(set => ({
   locale: "zh",
-  view: "home",
+  view: initialRoute.view,
+  investorTab: initialRoute.investorTab,
+  user: initialSession.user,
+  authToken: initialSession.authToken,
   appTab: "trip",
   activeTripId: "hangzhou",
   plan: "同行",
@@ -133,6 +173,19 @@ export const useMooncellicStore = create<StoreState>(set => ({
     set({ activeTripId: tripId, appTab: "trip", view: "app" });
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
+  setInvestorTab: investorTab => {
+    set({ investorTab, view: "investors" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+  setSession: (user, token) => {
+    try { window.localStorage.setItem(SESSION_KEY, JSON.stringify({ user, token })); } catch { /* storage unavailable */ }
+    set({ user, authToken: token });
+  },
+  logout: () => {
+    try { window.localStorage.removeItem(SESSION_KEY); } catch { /* storage unavailable */ }
+    set({ user: null, authToken: null });
+  },
+  openAuth: (mode = "login") => set({ modal: { type: "auth", mode } }),
   setAppTab: appTab => set({ appTab }),
   setPlan: plan => set({ plan }),
   setBillingCycle: billingCycle => set({ billingCycle }),

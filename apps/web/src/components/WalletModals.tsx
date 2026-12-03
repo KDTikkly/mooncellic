@@ -13,15 +13,15 @@ export function WalletModals() {
   const [expiry, setExpiry] = useState("");
   const [cvc, setCvc] = useState("");
 
-  if (!s.modal) return null;
+  if (!s.modal || s.modal.type === "auth") return null;
 
   async function runAutoPaySign(ch: "wechat" | "alipay") {
     setVerifying(true);
-    const chg = await apiRequest<{ challengeId: string }>("/api/wallet/auth/challenge", { method: "POST", body: JSON.stringify({ platform: s.authPlatform, purpose: `autopay_${ch}` }) });
+    const chg = await apiRequest<{ challengeId: string }>("/api/wallet/auth/challenge", { method: "POST", body: JSON.stringify({ platform: s.authPlatform, purpose: `autopay_${ch}` }) }, s.authToken);
     const res = await apiRequest<{ agreement?: { agreementNo: string } }>("/api/wallet/autopay/sign", {
       method: "POST",
       body: JSON.stringify({ plan: s.plan, channel: ch, singleLimit: limit, challengeId: chg?.challengeId || "local", authPlatform: s.authPlatform })
-    });
+    }, s.authToken);
     setTimeout(() => {
       const no = res?.agreement?.agreementNo || `${ch === "wechat" ? "WX-AP-" : "ALI-AP-"}${Math.floor(100000 + Math.random() * 900000)}`;
       s.signAutoPay(ch, limit, no);

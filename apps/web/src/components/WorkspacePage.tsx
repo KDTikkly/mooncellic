@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { BookMarked, Cpu, CreditCard, History, MapPin, Sparkles, Wallet } from "lucide-react";
+import { BookMarked, Cpu, CreditCard, History, LogOut, MapPin, Sparkles, User, Wallet } from "lucide-react";
 import { MCP_URL, PRICING_PLANS } from "../data/mooncellicData";
+import { logoutRemote } from "../lib/auth";
 import { AppTab, isProPlan, useMooncellicStore } from "../store/useMooncellicStore";
 
 export function WorkspacePage() {
@@ -52,6 +53,34 @@ export function WorkspacePage() {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="p-3 border-t border-[#E8E5DE]">
+          {s.user ? (
+            <div className="p-2.5 rounded-2xl bg-white border border-[#E8E5DE] flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-xs font-semibold truncate">{s.user.name}</div>
+                <div className="text-[10px] text-stone-500 truncate">{s.user.email || s.user.providers.join(" / ")}</div>
+              </div>
+              <button
+                type="button"
+                onClick={async () => { if (s.authToken) await logoutRemote(s.authToken); s.logout(); s.showToast("已退出登录"); }}
+                className="p-1.5 rounded-full hover:bg-[#FDF4F0] text-stone-500 hover:text-[#A94F32]"
+                aria-label="退出登录"
+                title="退出登录"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => s.openAuth("login")}
+              className="w-full py-2.5 px-3 rounded-2xl bg-white border border-[#E8E5DE] hover:border-[#CC785C] text-xs font-semibold text-[#141413] inline-flex items-center justify-center gap-1.5 transition"
+            >
+              <User className="w-3.5 h-3.5 text-[#CC785C]" /><span>登录 / 注册（Google · Apple）</span>
+            </button>
+          )}
         </div>
       </aside>
 
